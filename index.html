@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dead County</title>
+<meta name="claude:search" content="Dead County is a top-down open-world zombie survival shooter you play in the browser on a phone held sideways. Two thumb sticks to move and aim, a flashlight, a rifle and a pistol, houses you can walk into, and very dark nights. It is a free trial and looks like a gritty realistic night-time game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#07090c">
+<meta name="apple-mobile-web-app-title" content="Dead County"><meta name="robots" content="noindex"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#07090c;color:#d8d2c6;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#07090c}
+canvas{display:block;width:100%;height:100%}
+#first,#say{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;box-sizing:border-box;background:#07090c}
+#first h1{margin:0;font:400 44px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:2px;color:#e6dfd2}
+#bar{width:min(300px,60%);height:4px;background:#23262b}#bar i{display:block;height:100%;width:0;background:#b3271e}
+#first p{margin:0;max-width:34em;color:#9c978d}
+#go{display:none;border:0;background:#b3271e;color:#fff;font:600 18px/1 inherit;font-family:inherit;padding:16px 34px;min-height:48px}
+#say{display:none;background:#1e0808;color:#fff;overflow:auto;font-size:14px;white-space:pre-wrap;justify-content:flex-start;text-align:left;align-items:flex-start;-webkit-user-select:text;user-select:text}
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas>
+<div id="first"><h1>DEAD COUNTY</h1><div id="bar"><i id="fill"></i></div><p id="note">Getting the game ready</p><button id="go">Tap to start</button><p id="tip" style="font-size:15px">Hold your phone sideways and turn the sound up. The first time, it downloads about 170 MB, so use Wi-Fi.</p></div>
+<div id="say"></div></div>
+<script src="rt.js"></script><script src="game.js"></script><script src="man.js"></script><script src="shell.js"></script>
+</body></html>

@@ -1,0 +1,89 @@
+// The phone side for the browser: the window, fingers, sound, loading and saving.
+{const $=i=>document.getElementById(i),stage=$("stage"),cv=$("c"),TEST=location.hash==="#test";
+let en=null,dead=false,W=0,H=0,cssW=0,cssH=0,turned=false,K=.82;
+
+// ---- if anything goes wrong it says so on screen, so a screenshot is enough to fix it
+function oops(e){if(dead)return;dead=true;try{ac&&ac.suspend();}catch(x){}let chip="";try{const x=gl&&gl.getExtension("WEBGL_debug_renderer_info");chip=gl?gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:7937):"";}catch(x){}
+  const s=$("say");s.style.display="flex";s.textContent="Something broke. Send a screenshot of this.\nDead County "+(typeof C_Menu!=="undefined"?C_Menu$VER:"")+" web  "+navigator.userAgent+"\n"+chip+"  "+W+"x"+H+"\n\n"+(e&&e.stack?(String(e.stack).includes(e.message)?"":e.message+"\n")+e.stack:e);console.error("OOPS "+(e&&e.stack||e));}
+function tell(t){dead=true;$("say").style.display="flex";$("say").textContent=t;}
+addEventListener("error",e=>{if(e.error)oops(e.error);});addEventListener("unhandledrejection",e=>oops(e.reason));
+
+// ---- the files. Once they're here they're kept, so the next start is quick
+const got=new Map(),BUILD=MAN.build;let total=0,have=0;for(const k in MAN.sz)if(k[0]!=="~"&&!k.endsWith(".mp3"))total+=MAN.sz[k];
+let db=null;const dbReady=new Promise(r=>{try{const q=indexedDB.open("deadcounty",1);q.onupgradeneeded=()=>q.result.createObjectStore("f");q.onsuccess=()=>{db=q.result;r();};q.onerror=q.onblocked=()=>r();setTimeout(r,2500);}catch(e){r();}});
+const kv=(mode,f)=>new Promise(r=>{if(!db)return r(null);try{const t=db.transaction("f",mode),q=f(t.objectStore("f"));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);t.onabort=()=>r(null);}catch(e){r(null);}});
+async function pull(n){const key=n+"@"+MAN.v[n];await dbReady;const old=await kv("readonly",s=>s.get(key));if(old&&old.byteLength===MAN.sz[n]){have+=MAN.sz[n];return new Uint8Array(old);}
+  for(let t=0;;t++){let here=0;try{const r=await fetch("d/"+n+"?"+MAN.v[n]);if(!r.ok){const e=new Error(n+" "+r.status);e.no=r.status>=400&&r.status<500&&r.status!==408&&r.status!==429;throw e;}const u=new Uint8Array(MAN.sz[n]);
+      if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;if(here+value.length>u.length)throw new Error(n+" too long");u.set(value,here);here+=value.length;have+=value.length;}}else{const b=new Uint8Array(await r.arrayBuffer());u.set(b);here=b.length;have+=here;}
+      if(here!==u.length)throw new Error(n+" cut short");if(db)kv("readwrite",s=>s.put(u.buffer,key));return u;}
+    catch(e){have-=here;if(e.no&&t>=2){tell("Some of the game is missing from this page right now.\n\nWait a few minutes, then open it again.");await new Promise(()=>{});}if(t>=6)throw new Error("Couldn't download the game. Check the internet connection and open it again. ("+e.message+")");await new Promise(r=>setTimeout(r,600*2**Math.min(t,4)));}}}
+async function tidy(){const ks=await kv("readonly",s=>s.getAllKeys());if(ks)for(const k of ks){const[n,v]=String(k).split("@");if(MAN.v[n]!==v)kv("readwrite",s=>s.delete(k));}}
+function unrle(z,at,end){const v=new DataView(z.buffer,z.byteOffset,z.byteLength),n=v.getUint32(at,true)*16,o=new Uint8Array(n);let i=at+4,p=0;while(p<n){let l=v.getUint16(i,true)*16;i+=2;if(l){o.set(z.subarray(i,i+l),p);p+=l;i+=l;}let r=v.getUint16(i,true)*16;i+=2;if(r){const s=p-16;let k=16;o.copyWithin(p,s,s+16);while(k<r){const c=Math.min(k,r-k);o.copyWithin(p+k,p,p+c);k+=c;}p+=r;}}return o;}
+const wait=[];let live=0;const LANES=4;
+function lane(fs){for(const f of fs)wait.push(f);for(;live<LANES&&wait.length;)run();}
+function run(){const f=wait.shift();if(!f)return;live++;f().then(()=>{live--;run();},oops);}
+const page=i=>async()=>{const z=await pull("a"+i+".bin");const n=new DataView(z.buffer,z.byteOffset).getUint32(0,true);got.set("p"+i+".astc",unrle(z,4));got.set("n"+i+".astc",unrle(z,4+n));};
+const plain=n=>async()=>{got.set(n,await pull(n));};
+let gb=null,gl_=0;const bit=i=>async()=>{const z=await pull("g"+i+".bin");gb.set(z,i*4194304);if(++gl_===MAN.gn)got.set("ground.bin",gb);};
+
+// ---- sound
+let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b|s21,s21b|s22|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b".split("|").map(x=>x.split(","));
+const snd=NAMES.map(()=>[]),air=[null,null,null,null],airV=[0,0,0,0];let musV=0;
+try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+function wake(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const c=ac.createDynamicsCompressor();c.threshold.value=-4;c.ratio.value=12;c.attack.value=.001;c.release.value=.08;master=ac.createGain();master.connect(c);c.connect(ac.destination);sounds();}if(ac.state!=="running"&&!document.hidden)ac.resume().catch(()=>{});}catch(e){}}
+const dec=b=>new Promise((r,j)=>{const p=ac.decodeAudioData(b,r,j);if(p&&p.catch)p.catch(()=>{});});
+async function sounds(){const load=async n=>{try{return await dec(await(await fetch("d/"+n+".mp3?"+MAN.v[n+".mp3"])).arrayBuffer());}catch(e){return null;}};
+  for(let i=0;i<40;i++)NAMES[i].forEach(async(n,k)=>{const b=await load(n);if(b)snd[i][k]=b;});
+  ["night","wind","rain","theme"].forEach(async(n,i)=>{const b=await load(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+MAN.sz["~"+n];g.gain.value=i===3?musV:0;s.connect(g);g.connect(master);s.start();air[i]=g;});}
+let turn=0,shotN=0,playing=0;const shot=[null,null,null,null];
+function sound(k,v,rate,pan){if(!ac||ac.state!=="running")return;const a=snd[k];turn++;const b=a[turn%(NAMES[k].length)]||a[0];if(!b)return;const gun=k===0||k>=20&&k<=22;if(!gun&&playing>22)return;v=Math.min(1,Math.max(0,gun||k===26||k===27?v:v*.74))*Math.min(1,vol*1.25);if(v<.004)return;const t=ac.currentTime;
+  if(gun)for(let i=1;i<=3;i++){const q=shot[shotN-i+8&3];if(q){if(i===3){q.g.gain.setTargetAtTime(0,t,.01);q.s.stop(t+.06);shot[shotN-i+8&3]=null;}else q.g.gain.setTargetAtTime(q.v*(i===1?.5:.2),t,.004);}}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=v;s.connect(g);let o=g;if(ac.createStereoPanner){o=ac.createStereoPanner();o.pan.value=Math.max(-1,Math.min(1,pan));g.connect(o);}o.connect(master);playing++;s.onended=()=>{playing--;s.disconnect();g.disconnect();o.disconnect();};s.start();if(gun){shot[shotN&3]={s,g,v};shotN=shotN+1&3;}}
+
+// ---- what the engine asks for
+let ask=false;
+const host={$asset(n){const u=got.get(n);if(!u)throw new Error("missing "+n);if(n.endsWith(".astc"))got.delete(n);return new ByteBuffer(u);},$sound:sound,$buzz(){},$hz(){},$shrink(){K*=.86;ask=true;},$heat:()=>"",$hot:()=>0,
+  $air(night,rain){const w=[.32*night*(1-rain),.22+.12*rain,.6*rain];for(let i=0;i<3;i++){airV[i]+=(w[i]-airV[i])*.25;if(air[i])air[i].gain.setTargetAtTime(airV[i]*Math.min(1,vol*1.25),ac.currentTime,.05);}},
+  $music(v){musV+=(v-musV)*.35;if(Math.abs(v-musV)<.01)musV=v;if(air[3])air[3].gain.setTargetAtTime(musV,ac.currentTime,.05);},
+  $opts(s){vol=s;},$quit(){tell("Thanks for playing Dead County.\n\nYou can close this page now.");$("say").style.background="#07090c";},$load(k,d){try{const v=localStorage.getItem("dc."+k);return v===null||isNaN(+v)?d:+v;}catch(e){return d;}},$save(k,v){try{localStorage.setItem("dc."+k,v);}catch(e){}}};
+
+// ---- the window. Held upright, or with the rotation lock on, the game turns itself instead
+function fit(){const w=innerWidth,h=innerHeight;turned=h>w;cssW=turned?h:w;cssH=turned?w:h;stage.style.width=cssW+"px";stage.style.height=cssH+"px";stage.style.transform=turned?"translate("+w+"px,0) rotate(90deg)":"none";
+  const d=Math.min(devicePixelRatio||1,3)*K,s=Math.min(1,2100/(cssW*d),1000/(cssH*d)),a=Math.max(320,Math.round(cssW*d*s)&~1),b=Math.max(160,Math.round(cssH*d*s)&~1);
+  if(a!==W||b!==H){W=a;H=b;cv.width=W;cv.height=H;if(en)en.$size(W,H);}}
+let late=0;addEventListener("resize",()=>{clearTimeout(late);late=setTimeout(()=>{if(!dead)try{fit();}catch(e){oops(e);}},120);});
+
+// ---- fingers: wait here for the next picture
+const tq=[],ids=new Array(10).fill(null);
+function at(e){const x=e.clientX,y=e.clientY;return turned?[y*W/cssW,(cssH-x)*H/cssH]:[x*W/cssW,y*H/cssH];}
+function slot(id,make){let i=ids.indexOf(id);if(i<0&&make){i=ids.indexOf(null);if(i>=0)ids[i]=id;}return i;}
+function hand(kind){return e=>{if(e.target.id==="go"||dead)return;e.preventDefault();if(kind!==1)wake();for(const t of e.changedTouches){const i=slot(t.identifier,kind===0);if(i<0)continue;const p=at(t);tq.push(kind,i,p[0],p[1]);if(kind===2)ids[i]=null;}};}
+const NP={passive:false};stage.addEventListener("touchstart",hand(0),NP);stage.addEventListener("touchmove",hand(1),NP);stage.addEventListener("touchend",hand(2),NP);stage.addEventListener("touchcancel",hand(2),NP);
+let md=false;stage.addEventListener("mousedown",e=>{if(e.target.id==="go"||dead)return;wake();md=true;tq.push(0,0,...at(e));});addEventListener("mousemove",e=>{if(md)tq.push(1,0,...at(e));});addEventListener("mouseup",e=>{if(md){md=false;tq.push(2,0,...at(e));}});
+for(const n of["gesturestart","gesturechange","dblclick","contextmenu"])document.addEventListener(n,e=>e.preventDefault(),NP);
+
+// ---- each picture
+let last=0;
+function pump(dt){for(let i=0;i<tq.length;i+=4)en.$touch(tq[i],tq[i+1],tq[i+2],tq[i+3]);tq.length=0;if(ask){ask=false;fit();}en.$frame(dt);if(en.g&&en.g.paths)en.g.paths.step(1.5);}
+function tick(t){if(dead)return;requestAnimationFrame(tick);const dt=last?(t-last)/1000:1/60;if(dt<.0125)return;last=t;try{pump(dt);}catch(e){oops(e);}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(en&&!dead)try{en.$release();}catch(e){}tq.length=0;ids.fill(null);if(ac)ac.suspend().catch(()=>{});last=0;}else if(ac)ac.resume().catch(()=>{});});
+let wl=null;async function awake(){try{if(navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request("screen");}catch(e){}}
+
+// ---- opening
+async function open(){fit();
+  const g=cv.getContext("webgl2",{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:TEST,powerPreference:"high-performance"});
+  if(!g)return tell("This phone's browser is too old for Dead County.\n\nUpdate the phone (Settings, General, Software Update), then open this page again.");
+  if(!g.getExtension("WEBGL_compressed_texture_astc"))return tell("Dead County needs a phone or tablet. This device can't read the game's pictures.\n\nOpen the same link on an iPhone or an Android phone.");
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();tell("The phone needed its memory back.\n\nClose your other apps and tabs, then open this page again.");});
+  glStart(g);const first=["ui.bin","m0.bin","m1.bin","m2.bin","m3.bin","m4.bin"],need=first.reduce((s,n)=>s+MAN.sz[n],0);const fill=setInterval(()=>{$("fill").style.width=Math.min(100,have/need*100)+"%";},100);
+  await Promise.all(first.map(async n=>{const z=await pull(n);got.set(n[0]==="m"?n.replace(".bin",".astc"):n,n[0]==="m"?unrle(z,0):z);}));clearInterval(fill);$("fill").style.width="100%";
+  // the engine brings its pictures in one bite at a time, and only when that bite has arrived
+  en=new C_Engine(host);const proto=C_Engine.prototype,eat=proto.$load;let nxt=null;
+  const want=e=>e.step===0?"world.bin":e.step<3?null:e.step<3+MAN.pages?"p"+(e.step-3)+".astc":"ground.bin";
+  proto.ripe=function(){const n=want(this);return!n||got.has(n);};proto.$load=function(){if(this.ripe()){eat.call(this);if(this.loaded){got.delete("ground.bin");got.delete("world.bin");tidy();}}if(!this.loaded)this.part=Math.min(.99,have/total);};
+  gb=new Uint8Array(MAN.ground);const list=[plain("world.bin")];for(let i=0;i<MAN.pages;i++)list.push(page(i));for(let i=0;i<MAN.gn;i++)list.push(bit(i));lane(list);
+  if(TEST){window.DC={get en(){return en;},pump,fit,get have(){return have/total;},get dead(){return dead;}};}
+  $("bar").style.display="none";$("note").style.display="none";$("go").style.display="block";
+  await new Promise(r=>$("go").addEventListener("click",r,{once:true}));wake();awake();document.addEventListener("visibilitychange",awake);
+  $("first").style.display="none";fit();en.$refresh(60);en.$init();en.$size(W,H);if(!TEST)requestAnimationFrame(tick);else window.DC.ready=true;}
+open().catch(oops);}
