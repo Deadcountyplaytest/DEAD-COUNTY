@@ -1196,7 +1196,8 @@ let C_Body$SICK=240;
 let C_Body$WHAT=["","BANDAGE","CLEAN BITE","WRAP ARM","WRAP LEG"];
 class C_Game{
 constructor(w,h){
-this.w=null;this.host=null;this.paths=null;this.wave=0;this.still=false;this.t=0;this.clock=0;this.hold=false;this.gloom=0;this.glow=0;this.sky=null;this.dark=null;this.lights=null;this.mind=null;this.body=null;this.x=0;this.y=0;this.vx=0;this.vy=0;this.a=0;this.hp=0;this.hurt=0;this.dead=0;this.cr=0;this.ph=0;this.legs=0;this.raise=0;this.holdT=0;this.q=0;this.kind=0;this.kick=0;this.shake=0;this.light=false;this.wantFire=false;this.lx=0;this.ly=0;this.ax=0;this.ay=0;this.lon=false;this.aon=false;this.mag=0;this.kills=0;this.wp=0;this.mags=null;this.auto=false;this.held=false;this.swap=0;this.queue=0;this.focus=0;this.heat=0;this.aimA=0;this.rcx=0;this.rcy=0;this.lastA=0;this.swapped=false;this.tail=false;this.lock=0;this.flashK=0;this.lkx=0;this.lky=0;this.hxs=null;this.hys=null;this.hzs=null;this.hba=null;this.hr=null;this.hk=null;this.hc=null;this.hN=0;this.hH=0;this.hp_=null;this.ex_=null;this.ey_=null;this.ea_=null;this.eN=0;this.eH=0;this.bx_=0;this.by_=0;this.ba=0;this.bav=0;this.bl=0;this.blv=0;this.bw=0;this.bDip=0;this.reach=null;this.cool=0;this.reload=0;this.step=0;this.flash=0;this.lastShot=0;this.combo=0;this.pose=0;this.upRow=0;this.upCol=0;this.upSheet=0;this.upA=0;this.resid=0;this.mx=0;this.my=0;this.mh=0;this.fx_=0;this.fy_=0;this.god=false;this.nz=0;this.zx=null;this.zy=null;this.zvx=null;this.zvy=null;this.za=null;this.zp=null;this.zh=null;this.zt=null;this.zk=null;this.zs=null;this.zf=null;this.zw=null;this.zg=null;this.zl=null;this.zst=null;this.zrun=null;this.zcr=null;this.nc=0;this.cHead=0;this.cx=null;this.cy=null;this.ca=null;this.ct=null;this.cvx=null;this.cvy=null;this.cf=null;this.cl=null;this.nb=0;this.bHead=0;this.bx=null;this.by=null;this.bs=null;this.br=null;this.bt=null;this.bk=null;this.pHead=0;this.px=null;this.py=null;this.pz=null;this.pvx=null;this.pvy=null;this.pvz=null;this.pl=null;this.pm=null;this.ps=null;this.pa=null;this.pk=null;this.head=null;this.next=null;this.hw=0;this.hh=0;this.seed=0;this.fireX=0;this.fireY=0;this.coT=0;this.cGone=null;this.cFlat=null;this.cDark=null;this.cOut=null;this.cAlarm=null;this.cShake=null;this.cKnock=null;this.cNear=null;this.cTire=null;this.trx0=0;this.try0=0;this.trx1=0;this.try1=0;this.trT=0;this.rx_=null;this.ry_=null;this.rvx=null;this.rvy=null;this.rt=null;this.scare=0;this.tubeWas=0;this.home=null;this.inn=0;this.cross=0;this.kdx=0;this.kdy=0;this.khs=false;this.cg=null;this.zfl=null;this.zx_=null;this.zmv=null;this.zd=null;
+this.w=null;this.host=null;this.paths=null;this.pace=0;this.wave=0;this.still=false;this.t=0;this.clock=0;this.hold=false;this.gloom=0;this.glow=0;this.sky=null;this.dark=null;this.lights=null;this.mind=null;this.body=null;this.x=0;this.y=0;this.vx=0;this.vy=0;this.a=0;this.hp=0;this.hurt=0;this.dead=0;this.cr=0;this.ph=0;this.legs=0;this.raise=0;this.holdT=0;this.q=0;this.kind=0;this.kick=0;this.shake=0;this.light=false;this.wantFire=false;this.lx=0;this.ly=0;this.ax=0;this.ay=0;this.lon=false;this.aon=false;this.mag=0;this.kills=0;this.wp=0;this.mags=null;this.auto=false;this.held=false;this.swap=0;this.queue=0;this.focus=0;this.heat=0;this.aimA=0;this.rcx=0;this.rcy=0;this.lastA=0;this.swapped=false;this.tail=false;this.lock=0;this.flashK=0;this.lkx=0;this.lky=0;this.hxs=null;this.hys=null;this.hzs=null;this.hba=null;this.hr=null;this.hk=null;this.hc=null;this.hN=0;this.hH=0;this.hp_=null;this.ex_=null;this.ey_=null;this.ea_=null;this.eN=0;this.eH=0;this.bx_=0;this.by_=0;this.ba=0;this.bav=0;this.bl=0;this.blv=0;this.bw=0;this.bDip=0;this.reach=null;this.cool=0;this.reload=0;this.step=0;this.flash=0;this.lastShot=0;this.combo=0;this.pose=0;this.upRow=0;this.upCol=0;this.upSheet=0;this.upA=0;this.resid=0;this.mx=0;this.my=0;this.mh=0;this.fx_=0;this.fy_=0;this.god=false;this.nz=0;this.zx=null;this.zy=null;this.zvx=null;this.zvy=null;this.za=null;this.zp=null;this.zh=null;this.zt=null;this.zk=null;this.zs=null;this.zf=null;this.zw=null;this.zg=null;this.zl=null;this.zst=null;this.zrun=null;this.zcr=null;this.nc=0;this.cHead=0;this.cx=null;this.cy=null;this.ca=null;this.ct=null;this.cvx=null;this.cvy=null;this.cf=null;this.cl=null;this.nb=0;this.bHead=0;this.bx=null;this.by=null;this.bs=null;this.br=null;this.bt=null;this.bk=null;this.pHead=0;this.px=null;this.py=null;this.pz=null;this.pvx=null;this.pvy=null;this.pvz=null;this.pl=null;this.pm=null;this.ps=null;this.pa=null;this.pk=null;this.head=null;this.next=null;this.hw=0;this.hh=0;this.seed=0;this.fireX=0;this.fireY=0;this.coT=0;this.cGone=null;this.cFlat=null;this.cDark=null;this.cOut=null;this.cAlarm=null;this.cShake=null;this.cKnock=null;this.cNear=null;this.cTire=null;this.trx0=0;this.try0=0;this.trx1=0;this.try1=0;this.trT=0;this.rx_=null;this.ry_=null;this.rvx=null;this.rvy=null;this.rt=null;this.scare=0;this.tubeWas=0;this.home=null;this.inn=0;this.cross=0;this.kdx=0;this.kdy=0;this.khs=false;this.cg=null;this.zfl=null;this.zx_=null;this.zmv=null;this.zd=null;
+this.pace=1;
 this.wave=70;
 this.clock=21.5;
 this.hold=false;
@@ -1547,7 +1548,7 @@ this.mags[1]=17;
 }}let m=hyp(this.lx,this.ly);if((m>1)){this.lx/=m;
 this.ly/=m;
 m=1;
-}let aiming=(this.aon&&(this.dead==0))&&!this.body.$busy();let top=(this.dead>0)?0:this.body.$speed((aiming?86:((m>0.93)?208:(120*Math.max(0.35,m)))));let dx=(m>0.12)?(this.lx/m):0;let dy=(m>0.12)?(this.ly/m):0;let ac=1-Math.exp(((-dt)*(((m>0.12)?6.5:9))));this.vx+=((((dx*top)-this.vx))*ac);
+}let aiming=(this.aon&&(this.dead==0))&&!this.body.$busy();let top=(this.dead>0)?0:this.body.$speed((aiming?86:((m>0.84)?208:(120*Math.max(0.35,m)))));let dx=(m>0.12)?(this.lx/m):0;let dy=(m>0.12)?(this.ly/m):0;let ac=1-Math.exp(((-dt)*(((m>0.12)?6.5:9))));this.vx+=((((dx*top)-this.vx))*ac);
 this.vy+=(((((dy*top)*0.88)-this.vy))*ac);
 let ox=this.x;let oy=this.y;this.w.touch=(-1);
 this.w.$slide((this.x+(this.vx*dt)),(this.y+(this.vy*dt)),13);
@@ -1778,7 +1779,7 @@ if(you){this.zst[i]=1;
 }this.zt[i]=(you?9:this.$r$2(0.5,2));
 this.zw[i]=Math.max(0.8,this.zw[i]);
 return false;
-}let ex=this.dark.x[f]-this.zx[i];let ey=this.dark.y[f]-this.zy[i];let q=Math.sqrt(((ex*ex)+(ey*ey)))+0.01;let stop=40+Math.imul(((i%7|0)),9)|0;let sp=(q>stop)?((this.zcr[i]?34:(this.zrun[i]?88:(58*Math.max(0.8,this.zw[i]))))):0;let gx=ex/q;let gy=ey/q;let wob=Math.sin(((this.t*1.5)+(i*1.3)))*0.25;{let c=Math.cos(wob);let s=Math.sin(wob);let h=(gx*c)-(gy*s);gy=((gx*s)+(gy*c));
+}let ex=this.dark.x[f]-this.zx[i];let ey=this.dark.y[f]-this.zy[i];let q=Math.sqrt(((ex*ex)+(ey*ey)))+0.01;let stop=40+Math.imul(((i%7|0)),9)|0;let sp=(q>stop)?(((this.zcr[i]?34:(this.zrun[i]?88:(58*Math.max(0.8,this.zw[i])))))*this.pace):0;let gx=ex/q;let gy=ey/q;let wob=Math.sin(((this.t*1.5)+(i*1.3)))*0.25;{let c=Math.cos(wob);let s=Math.sin(wob);let h=(gx*c)-(gy*s);gy=((gx*s)+(gy*c));
 gx=h;
 }if((((this.zg[i]-=dt))<0)){this.zg[i]=this.$r$2(5,14);
 if((d<700)){this.host.$sound(3,(0.5*((1-(d/760)))),this.$r$2(0.75,1.1),this.$pan(this.zx[i]));
@@ -1995,7 +1996,8 @@ this.zst[i]=0;
 if((this.$r$0()<0.35)){this.host.$sound(5,0.45,this.$r$2(0.75,1),this.$pan(this.zx[i]));
 }}}}if((((this.zg[i]-=dt))<0)){this.zg[i]=this.$r$2(4,15);
 if(((d<700)&&(this.zl[i]!=8))){this.host.$sound(((this.$r$0()<0.8)?3:11),(0.55*((1-(d/760)))),this.$r$2(0.75,1.12),this.$pan(this.zx[i]));
-}}if((this.zs[i]>0)){sp*=0.15;
+}}sp*=this.pace;
+if((this.zs[i]>0)){sp*=0.15;
 }let sx=0;let sy=0;let cxi=C_World.$cl((((((this.zx[i]-this.w.x0))/40))|0),this.hw);let cyi=C_World.$cl((((((this.zy[i]-this.w.y0))/40))|0),this.hh);for(let b=-1;b<2;b++){for(let a_=-1;a_<2;a_++){let X=cxi+a_|0;let Y=cyi+b|0;if(((((X<0)||(Y<0))||(X>=this.hw))||(Y>=this.hh))){continue;}for(let k=this.head[(Math.imul(Y,this.hw)+X|0)],g=0;(k>=0)&&(g<12);(k=this.next[k]),g++){if(((k==i)||(k>=this.nz))){continue;}let qx=this.zx[i]-this.zx[k];let qy=this.zy[i]-this.zy[k];let q=(qx*qx)+(qy*qy);if(((q<729)&&(q>0.01))){q=Math.sqrt(q);
 let f=((27-q))/27;sx+=((qx/q)*f);
 sy+=((qy/q)*f);
@@ -2032,7 +2034,7 @@ let C_Game$MZ=[new Float32Array([(-0.378),0.61,0.969]),new Float32Array([(-0.076
 let C_Game$MP=[new Float32Array([0.033,0.506,1.06]),new Float32Array([0.029,0.591,1.231]),new Float32Array([0.029,0.707,1.37]),new Float32Array([0,0.45,1.4]),new Float32Array([0.19,0.38,1.22])];
 class C_Menu{
 constructor(e){
-this.E=null;this.mode=0;this.from=0;this.page=0;this.begun=false;this.t=0;this.at=0;this.shut=0;this.black=0;this.next=0;this.lit=false;this.snd=0;this.mus=0;this.bright=0;this.stick=0;this.buzz=false;this.ret=0;this.until=0;this.bx=null;this.bid=null;this.nb=0;this.down=0;this.ptr=0;this.dx=0;this.taps=0;this.p=0;this.W=0;this.H=0;this.al=0;this.bolt=0;this.wait=0;this.far=0;this.shown=0;
+this.E=null;this.mode=0;this.from=0;this.page=0;this.begun=false;this.t=0;this.at=0;this.shut=0;this.black=0;this.next=0;this.lit=false;this.snd=0;this.mus=0;this.bright=0;this.stick=0;this.pace=0;this.buzz=false;this.ret=0;this.until=0;this.bx=null;this.bid=null;this.nb=0;this.down=0;this.ptr=0;this.dx=0;this.taps=0;this.p=0;this.W=0;this.H=0;this.al=0;this.bolt=0;this.wait=0;this.far=0;this.shown=0;
 this.mode=0;
 this.from=1;
 this.black=1;
@@ -2041,6 +2043,7 @@ this.snd=0.8;
 this.mus=0.6;
 this.bright=0.5;
 this.stick=0.5;
+this.pace=0.6;
 this.buzz=true;
 this.ret=1;
 this.until=6.5;
@@ -2066,11 +2069,13 @@ $load(){let h=this.E.host;this.snd=h.$load("snd",0.8);
 this.mus=h.$load("mus",0.6);
 this.bright=h.$load("bright",0.5);
 this.stick=h.$load("stick",0.5);
+this.pace=h.$load("pace",0.6);
 this.buzz=(h.$load("buzz",1)>0);
 this.E.dev=(h.$load("dev",0)>0);
 this.$apply();
 }
-$apply(){this.E.gain=(0.72+(0.56*this.bright));
+$apply(){this.E.pace=(0.55+(0.75*this.pace));
+this.E.gain=(0.72+(0.56*this.bright));
 this.E.js=(0.75+(0.5*this.stick));
 this.E.host.$opts(this.snd,this.buzz);
 }
@@ -2078,6 +2083,7 @@ $keep(){let h=this.E.host;h.$save("snd",this.snd);
 h.$save("mus",this.mus);
 h.$save("bright",this.bright);
 h.$save("stick",this.stick);
+h.$save("pace",this.pace);
 h.$save("buzz",(this.buzz?1:0));
 this.$apply();
 }
@@ -2125,7 +2131,8 @@ $slide(i,x){let v=Math.max(0,Math.min(1,((((x-this.bx[Math.imul(i,4)])-(14*this.
 }else {if((k==21)){this.mus=v;
 }else {if((k==22)){this.bright=v;
 }else {if((k==23)){this.stick=v;
-}}}}this.$apply();
+}else {if((k==24)){this.pace=v;
+}}}}}this.$apply();
 }
 $tap(d){this.$click();
 switch(d){case 1:if(this.begun){this.$go(3,true);
@@ -2270,7 +2277,7 @@ let w=this.E.$wide("FREE TRIAL VERSION",(12*this.p));this.E.fnt=0;
 let r=this.W-(30*this.p);let by=this.H-(34*this.p);this.E.$shape(((r-w)-(20*this.p)),by,(w+(20*this.p)),(21*this.p),(2*this.p),0,0.02,0.02,0.025,(0.62*this.al));
 this.E.$shape(((r-w)-(20*this.p)),by,(3*this.p),(21*this.p),0,0,C_Menu$EMBER[0],C_Menu$EMBER[1],C_Menu$EMBER[2],this.al);
 this.$h("FREE TRIAL VERSION",(r-(8*this.p)),(by+(2.4*this.p)),12,2,C_Menu$BONE,1);
-this.$b("0.29",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
+this.$b("0.30",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
 this.$hit(12,(r-(90*this.p)),(by-(22*this.p)),(96*this.p),(48*this.p));
 }
 $head(a,c){this.$h(a,(48*this.p),(22*this.p),27,0,C_Menu$BONE,1);
@@ -2318,7 +2325,7 @@ this.$point("RIFLE / PISTOL","Swaps guns. AUTO and SINGLE change how the rifle f
 this.$point("DOORS","Walk into a door to push it open. Some houses still have a light switch.",x2,(y+(3*d)),c);
 if(alone){this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 }}
-$about(){this.$head("ABOUT THE GAME","FREE TRIAL VERSION 0.29");
+$about(){this.$head("ABOUT THE GAME","FREE TRIAL VERSION 0.30");
 let x=48*this.p;let w=this.W-(96*this.p);let y=this.$para("Dead County is an open-world zombie survival game set in one big, broken Southern county. You decide where to go, what to risk and when to run.",x,(94*this.p),(w*0.92),13.4,0.95);y=this.$para("The full game is planned around a big map, looting, crafting, driving, building a base and staying alive through hunger, weather and the dark. This trial gives you a first piece of that world: the shooting, the sneaking, the houses, the nights and the dead.",x,(y+(9*this.p)),(w*0.92),13.4,0.95);
 this.$para("The trial is free. Nothing in it costs money, and it's still being worked on.",x,(y+(9*this.p)),(w*0.92),12,0.8);
 this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
@@ -2329,7 +2336,7 @@ this.$item(9,"RESUME",x,(104*this.p),21);
 this.$item(4,"SETTINGS",x,(146*this.p),21);
 this.$item(2,"HOW TO PLAY",x,(188*this.p),21);
 this.$item(10,"MAIN MENU",x,(230*this.p),21);
-this.$b("FREE TRIAL VERSION 0.29",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
+this.$b("FREE TRIAL VERSION 0.30",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
 this.$hit(12,(x-(10*this.p)),(this.H-(46*this.p)),(170*this.p),(40*this.p));
 }
 $bar(id,s,lo,hi,v,x,y,w){this.$h(s,x,y,14,0,C_Menu$BONE,1);
@@ -2338,15 +2345,16 @@ this.E.$shape((a+(14*this.p)),Y,((k-a)-(14*this.p)),(3*this.p),(1.5*this.p),0,C_
 this.E.$ring(k,(Y+(1.5*this.p)),(((this.$held(id)?10:8))*this.p),0,1,0.9,0.8,this.al);
 this.$b(lo,(a+(14*this.p)),(Y+(10*this.p)),8.8,0,C_Menu$BONE,0.5);
 this.$b(hi,((a+l)-(14*this.p)),(Y+(10*this.p)),8.8,2,C_Menu$BONE,0.5);
-this.$hit(id,a,(y-(8*this.p)),l,(38*this.p));
+this.$hit(id,a,(y-(7*this.p)),l,(36*this.p));
 }
 $settings(){this.$head("SETTINGS",null);
-let x=48*this.p;let w=Math.min((this.W-(96*this.p)),(560*this.p));this.$bar(20,"SOUND","Off","Loud",this.snd,x,(96*this.p),w);
-this.$bar(21,"MUSIC","Off","Loud",this.mus,x,(144*this.p),w);
-this.$bar(22,"BRIGHTNESS","Darker","Brighter",this.bright,x,(192*this.p),w);
-this.$bar(23,"STICK SIZE","Small","Big",this.stick,x,(240*this.p),w);
-this.$h("VIBRATION",x,(290*this.p),14,0,C_Menu$BONE,1);
-let a=x+(164*this.p);let y=290*this.p;this.E.$shape(a,(y+(1*this.p)),(44*this.p),(20*this.p),(10*this.p),0,(this.buzz?C_Menu$EMBER[0]:0.25),(this.buzz?C_Menu$EMBER[1]:0.25),(this.buzz?C_Menu$EMBER[2]:0.26),(0.9*this.al));
+let x=48*this.p;let w=Math.min((this.W-(96*this.p)),(560*this.p));this.$bar(20,"SOUND","Off","Loud",this.snd,x,(92*this.p),w);
+this.$bar(21,"MUSIC","Off","Loud",this.mus,x,(132*this.p),w);
+this.$bar(22,"BRIGHTNESS","Darker","Brighter",this.bright,x,(172*this.p),w);
+this.$bar(23,"STICK SIZE","Small","Big",this.stick,x,(212*this.p),w);
+this.$bar(24,"ZOMBIE SPEED","Slower","Faster",this.pace,x,(252*this.p),w);
+this.$h("VIBRATION",x,(297*this.p),14,0,C_Menu$BONE,1);
+let a=x+(164*this.p);let y=297*this.p;this.E.$shape(a,(y+(1*this.p)),(44*this.p),(20*this.p),(10*this.p),0,(this.buzz?C_Menu$EMBER[0]:0.25),(this.buzz?C_Menu$EMBER[1]:0.25),(this.buzz?C_Menu$EMBER[2]:0.26),(0.9*this.al));
 this.E.$ring((a+(((this.buzz?33:11))*this.p)),(y+(11*this.p)),(8*this.p),0,1,0.93,0.85,this.al);
 this.$hit(11,(a-(14*this.p)),(y-(9*this.p)),(76*this.p),(40*this.p));
 this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
@@ -2360,7 +2368,7 @@ let C_Menu$PAUSE=4;
 let C_Menu$SET=5;
 let C_Menu$HOW=6;
 let C_Menu$ABOUT=7;
-let C_Menu$VER="0.29";
+let C_Menu$VER="0.30";
 let C_Menu$NB=24;
 let C_Menu$BONE=new Float32Array([0.93,0.89,0.8]);
 let C_Menu$EMBER=new Float32Array([0.86,0.22,0.13]);
@@ -2370,7 +2378,7 @@ let C_Menu$HAVE=["A piece of the county you can roam freely","Houses, trailers a
 let C_Menu$PLAN=["The whole county: towns, a city, highways, farmland","Loot: food, water, medicine, gear, guns and parts","Hunger, thirst, cold and sickness","Vehicles you can fix, fuel up and drive","Any building as your base, boarded up and yours","Other survivors: some trade, some join you, some rob you","Losing it all when you die, and a hard way to get it back"];
 class C_Engine{
 constructor(h){
-this.host=null;this.w=null;this.g=null;this.ready=false;this.W=0;this.H=0;this.RW=0;this.RH=0;this.sc=0;this.hw=0;this.hh=0;this.camx=0;this.camy=0;this.refresh=0;this.pGround=0;this.pSpr=0;this.pLit=0;this.pGlow=0;this.pCast=0;this.pBlob=0;this.pLamp=0;this.pBright=0;this.pBlur=0;this.pPost=0;this.pHud=0;this.vao=0;this.tArt=0;this.tNrm=0;this.tGnd=0;this.tFont=0;this.tNoise=0;this.tShadow=0;this.tScene=0;this.tAl=0;this.tNo=0;this.tLm=0;this.tLd=0;this.tMask=0;this.tB0=0;this.tB1=0;this.fGeo=0;this.fScene=0;this.fLight=0;this.fMask=0;this.fB0=0;this.fB1=0;this.LW=0;this.LH=0;this.BW=0;this.BH=0;this.MW=0;this.MH=0;this.bInst=0;this.bBlob=0;this.bLamp=0;this.bHud=0;this.bTile=0;this.bGlow=0;this.ground=null;this.N=null;this.inb=null;this.ni=0;this.nFlat=0;this.fin=null;this.key=null;this.so=null;this.ns=0;this.em=null;this.ne=0;this.fem=null;this.bl=null;this.nbl=0;this.fbl=null;this.la=null;this.nla=0;this.fla=null;this.hu=null;this.nh=0;this.fhu=null;this.ti=null;this.nt=0;this.fti=null;this.bins=null;this.fbins=null;this.font=null;this.tkey=null;this.tuse=null;this.frame=0;this.brain=0;this.upd=0;this.cpu=0;this.fps=0;this.slow=0;this.good=0;this.wait=0;this.ema=0;this.showBig=false;this.idL=0;this.idR=0;this.lx0=0;this.ly0=0;this.lx1=0;this.ly1=0;this.rx0=0;this.ry0=0;this.rx1=0;this.ry1=0;this.px=0;this.shx=0;this.shy=0;this.amb=null;this.sun=null;this.sd=null;this.fogc=null;this.castx=0;this.casty=0;this.castk=0;this.fog=0;this.fogN=0;this.fogF=0;this.haze=0;this.grade=0;this.tone=0;this.vig=0;this.expo=0;this.wet=0;this.weather=0;this.us=null;this.cur=0;this.ul=null;this.quick=false;this.dev=false;this.M=null;this.step=0;this.part=0;this.loaded=false;this.pMenu=0;this.tMenu=null;this.fnt=0;this.gain=0;this.js=0;this.vaos=null;this.in=0;this.last=0;this.acc=0;this.pPlain=0;this.clean=false;this.fresh=false;this.small=false;this.gn=0;this.bad=0;this.gt=0;this.since=0;this.hold=false;this.hdr=false;this.L_=null;this.inside=0;this.seen=0;this.rowOf=null;this.rx=null;this.ry=null;this.rr=null;this.rows=0;this.cover=null;this.dotOn=false;this.dotX=0;this.dotY=0;this.bnc=0;this.bnx=0;this.bny=0;this.copCar=0;this.nBase=0;this.eyeY=0;this.visRow=0;this.cr=0;this.cg=0;this.cb=0;this.heat=null;this.hot=0;this.sun0=0;this.last_=null;this.tq=null;this.tw=null;this.tm=null;this.timer=false;this.tslot=0;this.tr=null;this.gpu=0;this.skip=false;this.sb=null;this.bpos=null;this.press=0;this.pressT=0;this.ti_=0;this.grabs=0;this.hits=0;
+this.host=null;this.w=null;this.g=null;this.ready=false;this.W=0;this.H=0;this.RW=0;this.RH=0;this.sc=0;this.hw=0;this.hh=0;this.camx=0;this.camy=0;this.refresh=0;this.pGround=0;this.pSpr=0;this.pLit=0;this.pGlow=0;this.pCast=0;this.pBlob=0;this.pLamp=0;this.pBright=0;this.pBlur=0;this.pPost=0;this.pHud=0;this.vao=0;this.tArt=0;this.tNrm=0;this.tGnd=0;this.tFont=0;this.tNoise=0;this.tShadow=0;this.tScene=0;this.tAl=0;this.tNo=0;this.tLm=0;this.tLd=0;this.tMask=0;this.tB0=0;this.tB1=0;this.fGeo=0;this.fScene=0;this.fLight=0;this.fMask=0;this.fB0=0;this.fB1=0;this.LW=0;this.LH=0;this.BW=0;this.BH=0;this.MW=0;this.MH=0;this.bInst=0;this.bBlob=0;this.bLamp=0;this.bHud=0;this.bTile=0;this.bGlow=0;this.ground=null;this.N=null;this.inb=null;this.ni=0;this.nFlat=0;this.fin=null;this.key=null;this.so=null;this.ns=0;this.em=null;this.ne=0;this.fem=null;this.bl=null;this.nbl=0;this.fbl=null;this.la=null;this.nla=0;this.fla=null;this.hu=null;this.nh=0;this.fhu=null;this.ti=null;this.nt=0;this.fti=null;this.bins=null;this.fbins=null;this.font=null;this.tkey=null;this.tuse=null;this.frame=0;this.brain=0;this.upd=0;this.cpu=0;this.fps=0;this.slow=0;this.good=0;this.wait=0;this.ema=0;this.showBig=false;this.idL=0;this.idR=0;this.lx0=0;this.ly0=0;this.lx1=0;this.ly1=0;this.rx0=0;this.ry0=0;this.rx1=0;this.ry1=0;this.px=0;this.shx=0;this.shy=0;this.amb=null;this.sun=null;this.sd=null;this.fogc=null;this.castx=0;this.casty=0;this.castk=0;this.fog=0;this.fogN=0;this.fogF=0;this.haze=0;this.grade=0;this.tone=0;this.vig=0;this.expo=0;this.wet=0;this.weather=0;this.us=null;this.cur=0;this.ul=null;this.quick=false;this.dev=false;this.M=null;this.step=0;this.part=0;this.loaded=false;this.pMenu=0;this.tMenu=null;this.fnt=0;this.gain=0;this.js=0;this.pace=0;this.vaos=null;this.in=0;this.last=0;this.acc=0;this.pPlain=0;this.clean=false;this.fresh=false;this.small=false;this.gn=0;this.bad=0;this.gt=0;this.since=0;this.hold=false;this.hdr=false;this.L_=null;this.inside=0;this.seen=0;this.rowOf=null;this.rx=null;this.ry=null;this.rr=null;this.rows=0;this.cover=null;this.dotOn=false;this.dotX=0;this.dotY=0;this.bnc=0;this.bnx=0;this.bny=0;this.copCar=0;this.nBase=0;this.eyeY=0;this.visRow=0;this.cr=0;this.cg=0;this.cb=0;this.heat=null;this.hot=0;this.sun0=0;this.last_=null;this.tq=null;this.tw=null;this.tm=null;this.timer=false;this.tslot=0;this.tr=null;this.gpu=0;this.skip=false;this.sb=null;this.bpos=null;this.press=0;this.pressT=0;this.ti_=0;this.grabs=0;this.hits=0;
 this.sc=0.8;
 this.refresh=90;
 this.N=ByteOrder.nativeOrder();
@@ -2400,6 +2408,7 @@ this.M=new C_Menu(this);
 this.tMenu=new Int32Array(5);
 this.gain=1;
 this.js=1;
+this.pace=1;
 this.fresh=true;
 this.since=99;
 this.inside=-1;
@@ -2635,7 +2644,8 @@ let md=Math.min(dt,0.05);if(play){this.$governor(dt);
 this.g.lon=(this.idL>=0);
 this.g.aon=(this.idR>=0);
 if(play){this.$input();
-}let tu=nano();if(play){this.g.$update(dt);
+}let tu=nano();this.g.pace=this.pace;
+if(play){this.g.$update(dt);
 }this.upd=(((nano()-tu))/1000000);
 this.$sky();
 this.in=this.g.inn;
@@ -3648,6 +3658,8 @@ this.g.dead=0.01;
 }else {if((k==="arm")){this.g.body.arm=(v>0);
 }else {if((k==="leg")){this.g.body.leg=(v>0);
 }else {if((k==="hp")){this.g.hp=v;
+}else {if((k==="pace")){this.M.pace=v;
+this.M.$apply();
 }else {if((k==="swing")){this.g.body.$swing();
 }else {if((k==="patch")){this.g.body.$patch();
 }else {if((k==="mash")){this.g.body.$mash();
@@ -3660,7 +3672,7 @@ b=i;
 }}if((b>=0)){this.g.body.grace=0;
 for(let n=0;(n<60)&&!this.g.body.$grab(b,d);n++){;}}}else {if((k==="gun")){this.g.$swapGun();
 }else {if((k==="mode")){this.g.$mode();
-}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
 }
 let C_Engine$IW=20;
 let C_Engine$MAXI=6000;

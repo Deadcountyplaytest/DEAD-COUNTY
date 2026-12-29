@@ -45,7 +45,7 @@ let ask=false;
 const host={$asset(n){const u=got.get(n);if(!u)throw new Error("missing "+n);if(n.endsWith(".astc"))got.delete(n);return new ByteBuffer(u);},$sound:sound,$buzz(){},$hz(){},$shrink(){K*=.86;ask=true;},$heat:()=>"",$hot:()=>0,
   $air(night,rain){const w=[.32*night*(1-rain),.22+.12*rain,.6*rain];for(let i=0;i<3;i++){airV[i]+=(w[i]-airV[i])*.25;if(air[i])air[i].gain.setTargetAtTime(airV[i]*Math.min(1,vol*1.25),ac.currentTime,.05);}},
   $music(v){musV+=(v-musV)*.35;if(Math.abs(v-musV)<.01)musV=v;if(air[3])air[3].gain.setTargetAtTime(musV,ac.currentTime,.05);},
-  $opts(s){vol=s;},$quit(){tell("Thanks for playing Dead County.\n\nYou can close this page now.");$("say").style.background="#07090c";},$load(k,d){try{const v=localStorage.getItem("dc."+k);return v===null||isNaN(+v)?d:+v;}catch(e){return d;}},$save(k,v){try{localStorage.setItem("dc."+k,v);}catch(e){}}};
+  $opts(s){vol=s;},$quit(){tell("Thanks for playing Dead County.\n\nYou can close this page now.");$("say").style.background="#07090c";},$load(k,d){if(k==="pace")d=.28;try{const v=localStorage.getItem("dc."+k);return v===null||isNaN(+v)?d:+v;}catch(e){return d;}},$save(k,v){try{localStorage.setItem("dc."+k,v);}catch(e){}}};
 
 // ---- the window. Held upright, or with the rotation lock on, the game turns itself instead
 function fit(){const w=innerWidth,h=innerHeight;turned=h>w;cssW=turned?h:w;cssH=turned?w:h;stage.style.width=cssW+"px";stage.style.height=cssH+"px";stage.style.transform=turned?"translate("+w+"px,0) rotate(90deg)":"none";
