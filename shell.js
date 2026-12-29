@@ -27,16 +27,16 @@ const plain=n=>async()=>{got.set(n,await pull(n));};
 let gb=null,gl_=0;const bit=i=>async()=>{const z=await pull("g"+i+".bin");gb.set(z,i*4194304);if(++gl_===MAN.gn)got.set("ground.bin",gb);};
 
 // ---- sound
-let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b|s21,s21b|s22|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b".split("|").map(x=>x.split(","));
+let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b|s21,s21b|s22|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b|s40,s40b|s41,s41b|s42|s43|s44|s45,s45b".split("|").map(x=>x.split(","));
 const snd=NAMES.map(()=>[]),air=[null,null,null,null],airV=[0,0,0,0];let musV=0;
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 function wake(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const c=ac.createDynamicsCompressor();c.threshold.value=-4;c.ratio.value=12;c.attack.value=.001;c.release.value=.08;master=ac.createGain();master.connect(c);c.connect(ac.destination);sounds();}if(ac.state!=="running"&&!document.hidden)ac.resume().catch(()=>{});}catch(e){}}
 const dec=b=>new Promise((r,j)=>{const p=ac.decodeAudioData(b,r,j);if(p&&p.catch)p.catch(()=>{});});
 async function sounds(){const load=async n=>{try{return await dec(await(await fetch("d/"+n+".mp3?"+MAN.v[n+".mp3"])).arrayBuffer());}catch(e){return null;}};
-  for(let i=0;i<40;i++)NAMES[i].forEach(async(n,k)=>{const b=await load(n);if(b)snd[i][k]=b;});
+  for(let i=0;i<46;i++)NAMES[i].forEach(async(n,k)=>{const b=await load(n);if(b)snd[i][k]=b;});
   ["night","wind","rain","theme"].forEach(async(n,i)=>{const b=await load(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+MAN.sz["~"+n];g.gain.value=i===3?musV:0;s.connect(g);g.connect(master);s.start();air[i]=g;});}
 let turn=0,shotN=0,playing=0;const shot=[null,null,null,null];
-function sound(k,v,rate,pan){if(!ac||ac.state!=="running")return;const a=snd[k];turn++;const b=a[turn%(NAMES[k].length)]||a[0];if(!b)return;const gun=k===0||k>=20&&k<=22;if(!gun&&playing>22)return;v=Math.min(1,Math.max(0,gun||k===26||k===27?v:v*.74))*Math.min(1,vol*1.25);if(v<.004)return;const t=ac.currentTime;
+function sound(k,v,rate,pan){if(!ac||ac.state!=="running")return;const a=snd[k];turn++;const b=a[turn%(NAMES[k].length)]||a[0];if(!b)return;const gun=k===0||k>=20&&k<=22;if(!gun&&playing>22)return;v=Math.min(1,Math.max(0,gun||k===26||k===27||k===40||k===45?v:v*.74))*Math.min(1,vol*1.25);if(v<.004)return;const t=ac.currentTime;
   if(gun)for(let i=1;i<=3;i++){const q=shot[shotN-i+8&3];if(q){if(i===3){q.g.gain.setTargetAtTime(0,t,.01);q.s.stop(t+.06);shot[shotN-i+8&3]=null;}else q.g.gain.setTargetAtTime(q.v*(i===1?.5:.2),t,.004);}}
   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=v;s.connect(g);let o=g;if(ac.createStereoPanner){o=ac.createStereoPanner();o.pan.value=Math.max(-1,Math.min(1,pan));g.connect(o);}o.connect(master);playing++;s.onended=()=>{playing--;s.disconnect();g.disconnect();o.disconnect();};s.start();if(gun){shot[shotN&3]={s,g,v};shotN=shotN+1&3;}}
 
