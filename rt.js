@@ -25,14 +25,14 @@ function rnd(g){if(g.seed>=0){const s=g.seed;g._l=s%4294967296|0;g._h=s/42949672
 const C_Paths$DX=new Int32Array([1,1,0,-1,-1,-1,0,1]),C_Paths$DY=new Int32Array([0,1,1,1,0,-1,-1,-1]);
 class C_Paths{
   constructor(w){this.w=w;const n=w.fw*w.fh;this.dir=new Int8Array(n).fill(-1);this.spare=new Int8Array(n);this.q=new Int32Array(n*2);this.dist=new Int32Array(n);this.want=-1;this.done=-1;this.busy=false;this.rest=0;}
-  $start(){}$end(){}
+  $start(){}$end(){}$again(){this.redo=true;}
   $target(x,y){const w=this.w;this.want=C_World.$cl((y-w.y0)/C_World$FC|0,w.fh)*w.fw+C_World.$cl((x-w.x0)/C_World$FC|0,w.fw);}
   step(ms){const w=this.w,W=w.fw,H=w.fh,q=this.q,dist=this.dist,o=this.spare,wall=w.wall,MX=2147483647,Q=q.length;
-    if(!this.busy){if(this.want===this.done||--this.rest>0)return;this.busy=true;o.fill(-1);dist.fill(MX);this.a=0;this.b=1;this.c=this.want;q[0]=this.c;dist[this.c]=0;o[this.c]=8;}
+    if(!this.busy){if(this.want<0||this.want===this.done&&!this.redo||--this.rest>0)return;this.redo=false;this.busy=true;o.fill(-1);dist.fill(MX);this.a=0;this.b=1;this.c=this.want;q[0]=this.c;dist[this.c]=0;o[this.c]=8;if(wall[this.c])for(let i=0;i<8;i++){const m=this.c+C_Paths$DY[i]*W+C_Paths$DX[i];if(m>=0&&m<W*H&&!wall[m]){dist[m]=5;o[m]=i+4&7;q[this.b++]=m;}}}
     let a=this.a,b=this.b;const end=performance.now()+ms;
     for(let cnt=0;a!==b;){if((++cnt&511)===0&&performance.now()>end){this.a=a;this.b=b;return;}
       const k=q[a++];if(a===Q)a=0;const x=k%W,y=k/W|0,d=dist[k];if(d>900)continue;
-      for(let i=0;i<8;i++){const X=x+C_Paths$DX[i],Y=y+C_Paths$DY[i];if(X<0||Y<0||X>=W||Y>=H)continue;const m=Y*W+X;if(wall[m])continue;const dg=i&1;if(dg&&(wall[y*W+X]||wall[Y*W+x]))continue;const e=d+(dg?7:5);if(e<dist[m]){dist[m]=e;o[m]=i+4&7;q[b++]=m;if(b===Q)b=0;if(b===a)b=(b-1+Q)%Q;}}}
+      for(let i=0;i<8;i++){const X=x+C_Paths$DX[i],Y=y+C_Paths$DY[i];if(X<0||Y<0||X>=W||Y>=H)continue;const m=Y*W+X;if(wall[m])continue;const dg=i&1;if(w.ins[k]||w.ins[m]){if(!((w.ins[k]?w.link[k]>>i:w.link[m]>>(i+4&7))&1))continue;}else if(dg&&(wall[y*W+X]||wall[Y*W+x]))continue;const e=d+(dg?7:5);if(e<dist[m]){dist[m]=e;o[m]=i+4&7;q[b++]=m;if(b===Q)b=0;if(b===a)b=(b-1+Q)%Q;}}}
     this.spare=this.dir;this.dir=o;this.done=this.c;this.busy=false;this.rest=4;}
 }
 

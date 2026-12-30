@@ -27,13 +27,13 @@ const plain=n=>async()=>{got.set(n,await pull(n));};
 let gb=null,gl_=0;const bit=i=>async()=>{const z=await pull("g"+i+".bin");gb.set(z,i*4194304);if(++gl_===MAN.gn)got.set("ground.bin",gb);};
 
 // ---- sound
-let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b|s21,s21b|s22|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b|s40,s40b|s41,s41b|s42|s43|s44|s45,s45b".split("|").map(x=>x.split(","));
+let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b|s21,s21b|s22|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b|s40,s40b|s41,s41b|s42|s43|s44|s45,s45b|s46,s46b,s46c|s47,s47b|s48|s49|s50,s50b|s51|s52,s52b,s52c|s53,s53b,s53c|s54,s54b|s55|s56|s57|s58,s58b|s59,s59b|s60,s60b|s61,s61b|s62|s63,s63b|s64|s65|s66|s67|s68|s69|s70|s71|s72,s72b,s72c|s73|s74".split("|").map(x=>x.split(","));
 const snd=NAMES.map(()=>[]),air=[null,null,null,null],airV=[0,0,0,0];let musV=0;
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 function wake(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const c=ac.createDynamicsCompressor();c.threshold.value=-4;c.ratio.value=12;c.attack.value=.001;c.release.value=.08;master=ac.createGain();master.connect(c);c.connect(ac.destination);sounds();}if(ac.state!=="running"&&!document.hidden)ac.resume().catch(()=>{});}catch(e){}}
 const dec=b=>new Promise((r,j)=>{const p=ac.decodeAudioData(b,r,j);if(p&&p.catch)p.catch(()=>{});});
 async function sounds(){const load=async n=>{try{return await dec(await(await fetch("d/"+n+".mp3?"+MAN.v[n+".mp3"])).arrayBuffer());}catch(e){return null;}};
-  for(let i=0;i<46;i++)NAMES[i].forEach(async(n,k)=>{const b=await load(n);if(b)snd[i][k]=b;});
+  for(let i=0;i<NAMES.length;i++)NAMES[i].forEach(async(n,k)=>{const b=await load(n);if(b)snd[i][k]=b;});
   ["night","wind","rain","theme"].forEach(async(n,i)=>{const b=await load(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+MAN.sz["~"+n];g.gain.value=i===3?musV:0;s.connect(g);g.connect(master);s.start();air[i]=g;});}
 let turn=0,shotN=0,playing=0;const shot=[null,null,null,null];
 function sound(k,v,rate,pan){if(!ac||ac.state!=="running")return;const a=snd[k];turn++;const b=a[turn%(NAMES[k].length)]||a[0];if(!b)return;const gun=k===0||k>=20&&k<=22;if(!gun&&playing>22)return;v=Math.min(1,Math.max(0,gun||k===26||k===27||k===40||k===45?v:v*.74))*Math.min(1,vol*1.25);if(v<.004)return;const t=ac.currentTime;
@@ -45,7 +45,10 @@ let ask=false;
 const host={$asset(n){const u=got.get(n);if(!u)throw new Error("missing "+n);if(n.endsWith(".astc"))got.delete(n);return new ByteBuffer(u);},$sound:sound,$buzz(){},$hz(){},$shrink(){K*=.86;ask=true;},$heat:()=>"",$hot:()=>0,
   $air(night,rain){const w=[.32*night*(1-rain),.22+.12*rain,.6*rain];for(let i=0;i<3;i++){airV[i]+=(w[i]-airV[i])*.25;if(air[i])air[i].gain.setTargetAtTime(airV[i]*Math.min(1,vol*1.25),ac.currentTime,.05);}},
   $music(v){musV+=(v-musV)*.35;if(Math.abs(v-musV)<.01)musV=v;if(air[3])air[3].gain.setTargetAtTime(musV,ac.currentTime,.05);},
-  $opts(s){vol=s;},$quit(){tell("Thanks for playing Dead County.\n\nYou can close this page now.");$("say").style.background="#07090c";},$load(k,d){if(k==="pace")d=.28;try{const v=localStorage.getItem("dc."+k);return v===null||isNaN(+v)?d:+v;}catch(e){return d;}},$save(k,v){try{localStorage.setItem("dc."+k,v);}catch(e){}}};
+  $opts(s){vol=s;},$quit(){tell("Thanks for playing Dead County.\n\nYou can close this page now.");$("say").style.background="#07090c";},$load(k,d){if(k==="pace")d=.28;try{const v=localStorage.getItem("dc."+k);return v===null||isNaN(+v)?d:+v;}catch(e){return d;}},$save(k,v){try{localStorage.setItem("dc."+k,v);}catch(e){}},
+  // a saved game, kept in this browser as text
+  $read(k){try{const s=localStorage.getItem("dc.f."+k);if(!s)return null;const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer);}catch(e){return null;}},
+  $write(k,d,n){try{if(n<1){localStorage.removeItem("dc.f."+k);return;}const u=new Uint8Array(d.slice(0,n).buffer);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));localStorage.setItem("dc.f."+k,btoa(s));}catch(e){}}};
 
 // ---- the window. Held upright, or with the rotation lock on, the game turns itself instead
 function fit(){const w=innerWidth,h=innerHeight;turned=h>w;cssW=turned?h:w;cssH=turned?w:h;stage.style.width=cssW+"px";stage.style.height=cssH+"px";stage.style.transform=turned?"translate("+w+"px,0) rotate(90deg)":"none";
@@ -79,9 +82,9 @@ async function open(){fit();
   await Promise.all(first.map(async n=>{const z=await pull(n);got.set(n[0]==="m"?n.replace(".bin",".astc"):n,n[0]==="m"?unrle(z,0):z);}));clearInterval(fill);$("fill").style.width="100%";
   // the engine brings its pictures in one bite at a time, and only when that bite has arrived
   en=new C_Engine(host);const proto=C_Engine.prototype,eat=proto.$load;let nxt=null;
-  const want=e=>e.step===0?"world.bin":e.step<3?null:e.step<3+MAN.pages?"p"+(e.step-3)+".astc":"ground.bin";
-  proto.ripe=function(){const n=want(this);return!n||got.has(n);};proto.$load=function(){if(this.ripe()){eat.call(this);if(this.loaded){got.delete("ground.bin");got.delete("world.bin");tidy();}}if(!this.loaded)this.part=Math.min(.99,have/total);};
-  gb=new Uint8Array(MAN.ground);const list=[plain("world.bin")];for(let i=0;i<MAN.pages;i++)list.push(page(i));for(let i=0;i<MAN.gn;i++)list.push(bit(i));lane(list);
+  const want=e=>e.step===0?["world.bin","gear.bin","gear2.bin"].find(n=>!got.has(n)):e.step<3?null:e.step<3+MAN.pages?"p"+(e.step-3)+".astc":"ground.bin";
+  proto.ripe=function(){const n=want(this);return!n||got.has(n);};proto.$load=function(){if(this.ripe()){eat.call(this);if(this.loaded){got.delete("ground.bin");tidy();}}if(!this.loaded)this.part=Math.min(.99,have/total);};
+  gb=new Uint8Array(MAN.ground);const list=[plain("world.bin"),plain("gear.bin"),plain("gear2.bin")];for(let i=0;i<MAN.pages;i++)list.push(page(i));for(let i=0;i<MAN.gn;i++)list.push(bit(i));lane(list);
   if(TEST){window.DC={get en(){return en;},pump,fit,get have(){return have/total;},get dead(){return dead;}};}
   $("bar").style.display="none";$("note").style.display="none";$("go").style.display="block";
   await new Promise(r=>$("go").addEventListener("click",r,{once:true}));wake();awake();document.addEventListener("visibilitychange",awake);
