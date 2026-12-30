@@ -27,7 +27,7 @@ const plain=n=>async()=>{got.set(n,await pull(n));};
 let gb=null,gl_=0;const bit=i=>async()=>{const z=await pull("g"+i+".bin");gb.set(z,i*4194304);if(++gl_===MAN.gn)got.set("ground.bin",gb);};
 
 // ---- sound
-let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c,s0d|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b,s20c|s21,s21b,s21c|s22,s22b|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b|s40,s40b|s41,s41b|s42|s43|s44|s45,s45b|s46,s46b,s46c|s47,s47b|s48|s49|s50,s50b|s51|s52,s52b,s52c|s53,s53b,s53c|s54,s54b|s55|s56|s57|s58,s58b|s59,s59b|s60,s60b|s61,s61b|s62|s63,s63b|s64|s65|s66|s67|s68|s69|s70|s71|s72,s72b,s72c|s73|s74|s75,s75b,s75c|s76,s76b|s77,s77b|s78|s79,s79b,s79c|s80,s80b|s81|s82|s83|s84".split("|").map(x=>x.split(","));
+let ac=null,master=null,vol=.8;const NAMES="s0,s0b,s0c,s0d|s1|s2|s3,s3b,s3c|s4,s4b|s5,s5b|s6,s6b|s7,s7b|s8,s8b|s9|s10|s11|s12|s13|s14|s15|s16|s17,s17b|s18|s19|s20,s20b,s20c|s21,s21b,s21c|s22,s22b|s23|s24|s25|s26|s27,s27b|s28|s29|s30,s30b|s31|s32|s33|s34,s34b|s35|s36|s37,s37b|s38,s38b|s39,s39b|s40,s40b|s41,s41b|s42|s43|s44|s45,s45b|s46,s46b,s46c|s47,s47b|s48|s49|s50,s50b|s51|s52,s52b,s52c|s53,s53b,s53c|s54,s54b|s55|s56|s57|s58,s58b|s59,s59b|s60,s60b|s61,s61b|s62|s63,s63b|s64|s65|s66|s67|s68|s69|s70|s71|s72,s72b,s72c|s73|s74|s75,s75b,s75c|s76,s76b|s77,s77b|s78|s79,s79b,s79c|s80,s80b|s81|s82|s83|s84|s85|s86|s87|s88|s89".split("|").map(x=>x.split(","));
 const snd=NAMES.map(()=>[]),air=[null,null,null,null],airV=[0,0,0,0];let musV=0;
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 function wake(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const c=ac.createDynamicsCompressor();c.threshold.value=-4;c.ratio.value=12;c.attack.value=.001;c.release.value=.08;master=ac.createGain();master.connect(c);c.connect(ac.destination);sounds();}if(ac.state!=="running"&&!document.hidden)ac.resume().catch(()=>{});}catch(e){}}
@@ -82,9 +82,9 @@ async function open(){fit();
   await Promise.all(first.map(async n=>{const z=await pull(n);got.set(n[0]==="m"?n.replace(".bin",".astc"):n,n[0]==="m"?unrle(z,0):z);}));clearInterval(fill);$("fill").style.width="100%";
   // the engine brings its pictures in one bite at a time, and only when that bite has arrived
   en=new C_Engine(host);const proto=C_Engine.prototype,eat=proto.$load;let nxt=null;
-  const want=e=>e.step===0?["world.bin","gear.bin","gear2.bin","stuff.bin"].find(n=>!got.has(n)):e.step<3?null:e.step<3+MAN.pages?"p"+(e.step-3)+".astc":"ground.bin";
+  const want=e=>e.step===0?["world.bin","gear.bin","gear2.bin","gear3.bin","stuff.bin"].find(n=>!got.has(n)):e.step<3?null:e.step<3+MAN.pages?"p"+(e.step-3)+".astc":"ground.bin";
   proto.ripe=function(){const n=want(this);return!n||got.has(n);};proto.$load=function(){if(this.ripe()){eat.call(this);if(this.loaded){got.delete("ground.bin");tidy();}}if(!this.loaded)this.part=Math.min(.99,have/total);};
-  gb=new Uint8Array(MAN.ground);const list=[plain("world.bin"),plain("gear.bin"),plain("gear2.bin"),plain("stuff.bin")];for(let i=0;i<MAN.pages;i++)list.push(page(i));for(let i=0;i<MAN.gn;i++)list.push(bit(i));lane(list);
+  gb=new Uint8Array(MAN.ground);const list=[plain("world.bin"),plain("gear.bin"),plain("gear2.bin"),plain("gear3.bin"),plain("stuff.bin")];for(let i=0;i<MAN.pages;i++)list.push(page(i));for(let i=0;i<MAN.gn;i++)list.push(bit(i));lane(list);
   if(TEST){window.DC={get en(){return en;},pump,fit,get have(){return have/total;},get dead(){return dead;}};}
   $("bar").style.display="none";$("note").style.display="none";$("go").style.display="block";
   await new Promise(r=>$("go").addEventListener("click",r,{once:true}));wake();awake();document.addEventListener("visibilitychange",awake);
