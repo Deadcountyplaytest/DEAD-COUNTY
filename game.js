@@ -176,9 +176,10 @@ let C_Place$DEEP=0.669;
 let C_Place$TOUGH=420;
 class C_World{
 constructor(b,road_){
-this.pages=0;this.x0=0;this.y0=0;this.nx=0;this.ny=0;this.tu=0;this.ns=0;this.X1=0;this.Y1=0;this.sp=null;this.sheet=null;this.eye=null;this.trunk=null;this.tree=null;this.bush=null;this.tall=null;this.blood=null;this.fx=null;this.n=0;this.pic=null;this.sx=null;this.sy=null;this.sw=null;this.sh=null;this.sb=null;this.sl=null;this.ss=null;this.fade=null;this.slope=null;this.foot=null;this.own=null;this.kind=null;this.houses=0;this.hb=null;this.hin=null;this.rect=null;this.circ=null;this.car=null;this.post=null;this.lampAt=null;this.rects=0;this.circs=0;this.cars=0;this.posts=0;this.carGlass=null;this.car0=null;this.carN=null;this.sx0=0;this.sy0=0;this.fireX=0;this.fireY=0;this.copX=0;this.copY=0;this.place=null;this.plain=0;this.gw=0;this.gh=0;this.gs=null;this.gi=null;this.fw=0;this.fh=0;this.wall=null;this.tx=null;this.ty=null;this.tw=null;this.th=null;this.road=false;this.stx=null;this.sty=null;this.link=null;this.ins=null;this.grip2=null;this.gnd=null;this.gnx=0;this.gny=0;this.gun0=0;this.icon=0;this.handL=null;this.backL=null;this.gripL=null;this.pose_=null;this.mod0=0;this.comb=null;this.modL=null;this.sideL=null;this.RUM=0;this.ammo=null;this.smashed=null;this.over=false;this.lowd=false;this.noFence=false;this.lowR=null;this.wallR=null;this.px=0;this.py=0;this.touch=0;this.touched=null;this.cu=0;this.cv=0;this.gear0=0;this.art0=0;this.grip=null;this.pose0=0;this.fn=0;this.mrn=0;this.fP=null;this.fI=null;this.fR=null;this.fW=null;this.fO=null;this.mrl=null;this.fowe=null;this.mr=null;this.ring=null;this.co=null;this.mvl=null;this.mvn=0;this.chain=0;this.mv=null;this.cdx=null;this.cdy=null;this.owe=null;this.dirty=false;this.rig=0;this.rig0=0;this.rigB=null;this.rigV_=null;this.rigN=null;this.rigI=null;this.rigF=null;this.rigU=null;this.rigV=null;this.rigA=0;this.ord=null;this.ordC=null;this.ordX=null;this.tx_=0;this.ty_=0;this.through=false;
+this.pages=0;this.x0=0;this.y0=0;this.nx=0;this.ny=0;this.tu=0;this.ns=0;this.X1=0;this.Y1=0;this.sp=null;this.sheet=null;this.eye=null;this.more_=null;this.trunk=null;this.tree=null;this.bush=null;this.tall=null;this.blood=null;this.fx=null;this.n=0;this.pic=null;this.sx=null;this.sy=null;this.sw=null;this.sh=null;this.sb=null;this.sl=null;this.ss=null;this.fade=null;this.slope=null;this.foot=null;this.own=null;this.kind=null;this.houses=0;this.hb=null;this.hin=null;this.rect=null;this.circ=null;this.car=null;this.post=null;this.lampAt=null;this.rects=0;this.circs=0;this.cars=0;this.posts=0;this.carGlass=null;this.car0=null;this.carN=null;this.sx0=0;this.sy0=0;this.fireX=0;this.fireY=0;this.copX=0;this.copY=0;this.place=null;this.plain=0;this.gw=0;this.gh=0;this.gs=null;this.gi=null;this.fw=0;this.fh=0;this.wall=null;this.tx=null;this.ty=null;this.tw=null;this.th=null;this.road=false;this.stx=null;this.sty=null;this.link=null;this.ins=null;this.grip2=null;this.gnd=null;this.gnx=0;this.gny=0;this.gun0=0;this.icon=0;this.handL=null;this.backL=null;this.gripL=null;this.pose_=null;this.mod0=0;this.comb=null;this.modL=null;this.sideL=null;this.RUM=0;this.ammo=null;this.smashed=null;this.over=false;this.lowd=false;this.noFence=false;this.lowR=null;this.wallR=null;this.px=0;this.py=0;this.touch=0;this.touched=null;this.cu=0;this.cv=0;this.gear0=0;this.art0=0;this.grip=null;this.pose9=null;this.pose0=0;this.fn=0;this.mrn=0;this.fP=null;this.fI=null;this.fR=null;this.fW=null;this.fO=null;this.mrl=null;this.fowe=null;this.mr=null;this.ring=null;this.co=null;this.mvl=null;this.mvn=0;this.chain=0;this.mv=null;this.cdx=null;this.cdy=null;this.owe=null;this.dirty=false;this.rig=0;this.rig0=0;this.rigB=null;this.rigV_=null;this.rigN=null;this.rigI=null;this.rigF=null;this.rigU=null;this.rigV=null;this.rigA=0;this.ord=null;this.ordC=null;this.ordX=null;this.tx_=0;this.ty_=0;this.through=false;
 this.sheet=nul(29);
 this.eye=nul(12);
+this.more_=nul(0);
 this.place=nul(0);
 this.pose_=nul(29);
 this.touch=-1;
@@ -278,7 +279,7 @@ if(!this.road){this.$pileUp();
 if(!this.road){this.$grid();
 }this.$order();
 }
-$dead(look){return this.sheet[((look<6)?(6+look|0):((look<9)?(9+look|0):(15+look|0)))];
+$dead(look){return (look>11)?this.more_[(look-12|0)]:this.sheet[((look<6)?(6+look|0):((look<9)?(9+look|0):(15+look|0)))];
 }
 static $ints(b){let a=new Int32Array(b.getInt());for(let i=0;i<a.length;i++){a[i]=b.getInt();
 }return a;
@@ -501,7 +502,23 @@ for(let i=0;i<Math.imul(rows,16);i++){this.sheet[23][i]=((this.art0+fig|0)+i|0);
 }this.grip=new Float32Array(Math.imul(rows,6));
 for(let i=0;i<this.grip.length;i++){this.grip[i]=b.getFloat();
 }}
-$posed(look,j,c){let k=(look<6)?look:((look>8)?(look-3|0):(-1));return ((k<0)||(this.pose0<0))?(-1):((this.pose0+Math.imul(((Math.imul(k,7)+j|0)),16)|0)+c|0);
+$people(b){b.order(0);
+let k=b.getInt();let pg=b.getInt();let n=b.getInt();let o=this.ns;this.sp=J.copyOf(this.sp,Math.imul(((this.ns+k|0)),9));
+for(let i=Math.imul(this.ns,9);i<Math.imul(((this.ns+k|0)),9);i++){this.sp[i]=b.getFloat();
+}this.ns=(this.ns+k|0);
+this.pages=(this.pages+pg|0);
+let tb=new Int32Array(Math.imul(Math.imul(n,49),16));for(let i=0;i<tb.length;i++){tb[i]=(o+b.getInt()|0);
+}let at=0;this.more_=nul(n);
+this.pose9=new Int32Array(Math.imul(Math.imul(n,7),16));
+this.eye=J.copyOf(this.eye,(12+n|0));
+for(let i=0;i<n;i++){let q=new Int32Array(672);let e=new Int16Array(Math.imul(q.length,4));for(let j=0;j<q.length;j++){q[j]=tb[at++];
+for(let m=0;m<4;m++){e[(Math.imul(j,4)+m|0)]=b.getShort();
+}}this.more_[i]=q;
+this.eye[(12+i|0)]=e;
+}acopy(tb,at,this.pose9,0,this.pose9.length);
+}
+$posed(look,j,c){if((look>11)){return this.pose9[(Math.imul(((Math.imul(((look-12|0)),7)+j|0)),16)+c|0)];
+}let k=(look<6)?look:((look>8)?(look-3|0):(-1));return ((k<0)||(this.pose0<0))?(-1):((this.pose0+Math.imul(((Math.imul(k,7)+j|0)),16)|0)+c|0);
 }
 $folk(b){b.order(0);
 let k=b.getInt();let pg=b.getInt();let o=this.ns;this.sp=J.copyOf(this.sp,Math.imul(((this.ns+k|0)),9));
@@ -1266,6 +1283,7 @@ $risers(dt){for(let c=0;c<this.g.nc;c++){if((this.rise[c]==0)){continue;}let a=t
 if(((this.rise[c]>0)||(d>800))){if((this.rise[c]<=0)){this.rise[c]=0.01;
 }continue;}}else {if((d>88)){continue;}}this.rise[c]=0;
 if(!this.g.$spawn(this.g.cx[c],this.g.cy[c])){continue;}let i=this.g.nz-1|0;this.g.zl[i]=this.g.cl[c];
+this.g.zsd[i]=this.g.fo.cface[c];
 this.g.fo.age[i]=((((this.g.cl[c]==11)?3:((this.g.cl[c]>8)?1:0)))<<24>>24);
 this.g.za[i]=this.g.ca[c];
 this.g.zh[i]=this.g.$r$2(60,95);
@@ -1291,6 +1309,7 @@ this.g.ca[c]=this.g.$r$2((-3.1),3.1);
 this.g.ct[c]=5;
 this.g.cl[c]=((((this.g.$r$0()*6))|0)<<24>>24);
 if((this.g.fo!=null)){this.g.fo.cage[c]=0;
+this.g.fo.cface[c]=this.g.$r$0();
 }this.g.cvx[c]=(this.g.cvy[c]=0);
 this.g.cf[c]=((this.g.$r$0()<0.5)?0:3);
 this.rise[c]=(waits?(-1):0);
@@ -3570,7 +3589,8 @@ let C_Needs$PART=["rifle rounds","pistol rounds","flare","bandage","board","bott
 let C_Needs$ARM=["bat","","axe","machete","sledge","","","","","pipe","",""];
 class C_Folk{
 constructor(g){
-this.g=null;this.w=null;this.age=null;this.doing=null;this.itch=null;this.warn=null;this.press=null;this.cage=null;this.heat=0;this.hx=0;this.hy=0;this.home=null;this.chew=0;this.at=null;this.bed=null;this.herd=0;this.age_=0;this.tx=0;this.ty=0;this.mur=0;this.next=0;this.scav=0;this.told=0;this.saidHerd=false;
+this.g=null;this.w=null;this.cface=null;this.age=null;this.doing=null;this.itch=null;this.warn=null;this.press=null;this.cage=null;this.heat=0;this.hx=0;this.hy=0;this.home=null;this.chew=0;this.at=null;this.bed=null;this.herd=0;this.age_=0;this.tx=0;this.ty=0;this.mur=0;this.next=0;this.scav=0;this.told=0;this.saidHerd=false;
+this.cface=new Float32Array(160);
 this.age=new Int8Array(700);
 this.doing=new Int8Array(700);
 this.itch=new Float32Array(700);
@@ -3584,6 +3604,10 @@ this.next=70;
 this.scav=50;
 this.g=g;
 this.w=g.w;
+}
+$who(kind,seed){let k=(((kind==0)||(kind==2))||(kind==3))?0:((kind==1)?1:((kind==4)?2:((kind==5)?3:((kind==9)?4:(-1)))));if(((k<0)||(this.w.more_.length==0))){return kind;
+}let q=(((seed*61.7)+0.13))%1;let c=C_Folk$CAST[k];let o=C_Folk$ODDS[k];for(let i=0;i<c.length;i++){if((((q-=o[i]))<0)){return c[i];
+}}return kind;
 }
 $copy(i,l){this.age[i]=this.age[l];
 this.doing[i]=this.doing[l];
@@ -3807,6 +3831,17 @@ let C_Folk$BURN=3;
 let C_Folk$SLEEP=1;
 let C_Folk$FEED=2;
 let C_Folk$HERD=3;
+let C_Folk$LOCS=12;
+let C_Folk$FADE=13;
+let C_Folk$AFRO=14;
+let C_Folk$BRAIDS=15;
+let C_Folk$TWISTS=16;
+let C_Folk$CHURCH=17;
+let C_Folk$ROOFER=18;
+let C_Folk$TAIL=19;
+let C_Folk$JACKET=20;
+let C_Folk$CAST=[new Int32Array([0,2,3,12,13,18,20]),new Int32Array([1,14,15,19]),new Int32Array([4,16]),new Int32Array([5,17]),new Int32Array([9,20])];
+let C_Folk$ODDS=[new Float32Array([0.14,0.14,0.14,0.2,0.2,0.11,0.07]),new Float32Array([0.3,0.27,0.25,0.18]),new Float32Array([0.5,0.5]),new Float32Array([0.5,0.5]),new Float32Array([0.55,0.45])];
 let C_Folk$TINT=[new Float32Array([1,1,1]),new Float32Array([1,1,1]),new Float32Array([0.7,0.8,0.6]),new Float32Array([1,1,1])];
 class C_Sneak{
 constructor(g){
@@ -6611,6 +6646,7 @@ this.ca[c]=(this.za[i]+this.$r$2((-0.2),0.2));
 this.ct[c]=0;
 this.cl[c]=this.zl[i];
 this.fo.cage[c]=this.fo.age[i];
+this.fo.cface[c]=this.zsd[i];
 this.mind.rise[c]=((((!this.khs&&(((this.zl[i]<6)||(this.zl[i]>8))))&&(this.zb[i]<=0))&&(this.$r$0()<0.12))?this.$r$2(5,13):0);
 this.cvx[c]=(this.kdx*((this.khs?230:150)));
 this.cvy[c]=(this.kdy*((this.khs?200:130)));
@@ -7270,7 +7306,7 @@ let w=this.E.$wide("TEST VERSION",(12*this.p));this.E.fnt=0;
 let r=this.W-(30*this.p);let by=this.H-(34*this.p);this.E.$shape(((r-w)-(20*this.p)),by,(w+(20*this.p)),(21*this.p),(2*this.p),0,0.02,0.02,0.025,(0.62*this.al));
 this.E.$shape(((r-w)-(20*this.p)),by,(3*this.p),(21*this.p),0,0,C_Menu$EMBER[0],C_Menu$EMBER[1],C_Menu$EMBER[2],this.al);
 this.$h("TEST VERSION",(r-(8*this.p)),(by+(2.4*this.p)),12,2,C_Menu$BONE,1);
-this.$b("0.56",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
+this.$b("0.57",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
 this.$hit(12,(r-(90*this.p)),(by-(22*this.p)),(96*this.p),(48*this.p));
 }
 $head(a,c){this.$h(a,(48*this.p),(22*this.p),27,0,C_Menu$BONE,1);
@@ -7363,7 +7399,7 @@ this.$point("SHUT, BOARD UP, PUSH","Shut a door, nail boards over it, or shove f
 if(alone){this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 this.$slab(15,"PAGE 2",(x+(118*this.p)),(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 }}
-$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.56");
+$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.57");
 let x=48*this.p;let w=this.W-(96*this.p);let y=this.$para("Dead County is an open-world zombie survival game set in one big, broken Southern county. You decide where to go, what to risk and when to run.",x,(94*this.p),(w*0.92),13.4,0.95);y=this.$para("The full game is planned around a big map, looting, crafting, driving, building a base and staying alive through hunger, weather and the dark. Survive the Night is the free demo: one house, what you can find in it, and everything that wants in.",x,(y+(9*this.p)),(w*0.92),13.4,0.95);
 this.$para("Nothing in this version costs money, and it's still being worked on.",x,(y+(9*this.p)),(w*0.92),12,0.8);
 this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
@@ -7374,7 +7410,7 @@ this.$item(9,"RESUME",x,(104*this.p),21);
 this.$item(4,"SETTINGS",x,(146*this.p),21);
 this.$item(2,"HOW TO PLAY",x,(188*this.p),21);
 this.$item(10,"MAIN MENU",x,(230*this.p),21);
-this.$b("TEST VERSION 0.56",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
+this.$b("TEST VERSION 0.57",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
 this.$hit(12,(x-(10*this.p)),(this.H-(46*this.p)),(170*this.p),(40*this.p));
 }
 $bar(id,s,lo,hi,v,x,y,w){this.$h(s,x,y,14,0,C_Menu$BONE,1);
@@ -7413,7 +7449,7 @@ let C_Menu$ROAM=11;
 let C_Menu$CRAFT=12;
 let C_Menu$BASE=13;
 let C_Menu$PARTS=14;
-let C_Menu$VER="0.56";
+let C_Menu$VER="0.57";
 let C_Menu$DEMO=false;
 let C_Menu$TAG="TEST VERSION";
 let C_Menu$NB=56;
@@ -7632,6 +7668,7 @@ this.w.$hush(this.host.$asset("gear4.bin"));
 this.w.$guns(this.host.$asset("gear5.bin"));
 this.w.$mods(this.host.$asset("gear6.bin"));
 this.w.$rigs(this.host.$asset("gear7.bin"));
+this.w.$people(this.host.$asset("gear9.bin"));
 if(road){this.land=new C_Ground(this.w,this.host.$asset("roadg.bin"));
 this.w.gnd=this.land.surf;
 this.w.gnx=this.land.nx;
@@ -7994,7 +8031,7 @@ this.$sprite(p,(x-this.w.sp[(o+2|0)]),(y-(this.w.sp[(o+3|0)]*1.6)),(this.w.sp[(o
 this.$glint(x,(y-10),48,(0.42+(0.2*Math.sin((G.t*4)))));
 }}if(out){this.$trash(true);
 }if((G.rig!=null)){this.D.$marks(G.rig);
-}for(let i=0;i<G.nc;i++){if(((G.cg[i]<1)&&this.$see(G.cx[i],G.cy[i],80))){let cl_=1-G.cg[i];let k_=G.cf[i]|0;let fr=((G.ct[i]/0.085))|0;let r=(k_==1)?26:((k_==3)?(21+Math.min(2,fr)|0):((((k_==2)?30:17))+Math.min(3,fr)|0));let f0=this.ni;this.$cellAt(this.w.$dead(G.cl[i])[(Math.imul(r,16)+C_Game.$col16(C_Game.$sa(G.ca[i]))|0)],G.cx[i],(G.cy[i]-G.cz[i]),cl_,0,0,0,1,0,((G.cb[i]>0)?0.1:0),((G.cb[i]>0)?0.45:0.86),true);
+}for(let i=0;i<G.nc;i++){if(((G.cg[i]<1)&&this.$see(G.cx[i],G.cy[i],80))){let cl_=1-G.cg[i];let k_=G.cf[i]|0;let fr=((G.ct[i]/0.085))|0;let r=(k_==1)?26:((k_==3)?(21+Math.min(2,fr)|0):((((k_==2)?30:17))+Math.min(3,fr)|0));let f0=this.ni;this.$cellAt(this.w.$dead(G.fo.$who(G.cl[i],G.fo.cface[i]))[(Math.imul(r,16)+C_Game.$col16(C_Game.$sa(G.ca[i]))|0)],G.cx[i],(G.cy[i]-G.cz[i]),cl_,0,0,0,1,0,((G.cb[i]>0)?0.1:0),((G.cb[i]>0)?0.45:0.86),true);
 this.$tint(f0,G.fo.cage[i]);
 this.$blob((G.cx[i]+2),(G.cy[i]+18),34,17,0,((((G.cz[i]>4)?0.3:0.5))*cl_),1,0);
 }}for(let i=0;i<G.eN;i++){if((this.$see(G.ex_[i],G.ey_[i],10)&&(((this.in<=0)||(this.w.$at$2(G.ex_[i],(G.ey_[i]-35))==this.g.home))))){this.$sprite(this.w.fx[11],(G.ex_[i]-3.1),(G.ey_[i]-1.45),6.2,2.9,1.0E9,0,26,0.8,0.78,0.76,1,G.ea_[i],0,0,0);
@@ -8045,7 +8082,7 @@ if((w0>0)){this.$light$7((hx+(c*235)),(hy+(s*235)),210,(-1),(lr*0.42),(lg*0.42),
 }for(let k=0;k<2;k++){let f=this.ni;let gx=this.w.lampAt[(Math.imul(i,4)+Math.imul(k,2)|0)];let gy=this.w.lampAt[((Math.imul(i,4)+Math.imul(k,2)|0)+1|0)]-36;let g_=(s>(-0.25))?16:9;this.$sprite(this.w.fx[1],(gx-g_),(gy-g_),(g_*2),(g_*2),0,0,0,(lr*2.6),(lg*2.6),(lb*2.6),0,0,0,0,1);
 if((f<this.ni)){this.$sort(f,(this.w.lampAt[((Math.imul(i,4)+Math.imul(k,2)|0)+1|0)]+6));
 }}}}}for(let i=0;i<G.nz;i++){let x=G.zx[i];let y=G.zy[i];if(((!this.$see(x,y,90)||(!out&&(this.w.$at$2(x,y)==null)))||this.$hid(x,y))){continue;}this.seen++;
-if(((this.w.houses>0)&&(this.inside<0))){}let look=G.zl[i];let row=0;let flat=false;let mv=G.zmv[i]>3;let ps_=G.fo.$pose(i);let pp=(ps_<0)?(-1):this.w.$posed(look,ps_,C_Game.$col16(C_Game.$sa(G.za[i])));if((pp>=0)){let f0=this.ni;this.$cellAt(pp,x,y,1,(y+35),(y+35),20,1,0,((G.zf[i]>(G.t-0.05))?0.3:0),1,false);
+if(((this.w.houses>0)&&(this.inside<0))){}let look=G.fo.$who(G.zl[i],G.zsd[i]);let row=0;let flat=false;let mv=G.zmv[i]>3;let ps_=G.fo.$pose(i);let pp=(ps_<0)?(-1):this.w.$posed(look,ps_,C_Game.$col16(C_Game.$sa(G.za[i])));if((pp>=0)){let f0=this.ni;this.$cellAt(pp,x,y,1,(y+35),(y+35),20,1,0,((G.zf[i]>(G.t-0.05))?0.3:0),1,false);
 this.$tint(f0,G.fo.age[i]);
 this.$blob((x+2),(y+35),((ps_<5)?23:17),((ps_<5)?12:9),0,0.74,1,0);
 continue;}let lunge=(G.zk[i]>0)?(Math.sin((((1-(G.zk[i]/0.5)))*3.141592653589793))*7):0;x+=(Math.cos(G.za[i])*lunge);
@@ -8093,7 +8130,7 @@ let q=9+(1.2*Math.sin((G.t*13)));this.$sprite(this.w.fx[1],((x+15.6)-q),((y-39)-
 }for(let u=2;u<7;u++){if(((HV.id>=0)&&HV.up[u])){let ins=(u==2)||(u==5);if((ins?((this.in<=0.02)||(this.g.home!=HV.$home())):!out)){continue;}let x=HV.ux[u];let y=HV.uy[u]+35;if(!this.$see(x,y,110)){continue;}let p=this.w.$art((47+u|0));let o=Math.imul(p,9);let f=this.ni;let al=ins?this.in:(1-this.in);this.$blob(x,(y-(((u==5)?34:7))),(this.w.sp[(o+2|0)]*0.5),((u==5)?44:14),0,(0.7*al),1,0);
 this.$sprite(p,(x+this.w.sp[o]),((y-(((u==5)?34:7)))+this.w.sp[(o+1|0)]),this.w.sp[(o+2|0)],this.w.sp[(o+3|0)],((u==5)?(y-30):y),100000,30,1.06,1.06,1.06,al,0,0,0.02,0);
 if((f<this.ni)){this.$sort(f,((u==5)?(y-30):y));
-}}}if(((this.in>0.05)&&(this.g.home!=null))){for(let i=0;i<G.fo.bed.length;i++){if(((G.fo.bed[i]&&(G.sm.pl[i]==this.g.home.id))&&!G.sm.gone[i])){let x=G.sm.$x(i);let y=G.sm.$y(i);let d=((C_Lights.$hash(x,y,5)*6))|0;let f=this.ni;let side=G.sm.W[i]>125;this.$cellAt(this.w.$dead(d)[(320+((side?0:4))|0)],(x+((side?4:0))),(y-((side?60:66))),0.92,(y+0.6),(y+0.6),30,this.in,0,0,0.72,false);
+}}}if(((this.in>0.05)&&(this.g.home!=null))){for(let i=0;i<G.fo.bed.length;i++){if(((G.fo.bed[i]&&(G.sm.pl[i]==this.g.home.id))&&!G.sm.gone[i])){let x=G.sm.$x(i);let y=G.sm.$y(i);let d=G.fo.$who((((C_Lights.$hash(x,y,5)*6))|0),C_Lights.$hash(x,y,6));let f=this.ni;let side=G.sm.W[i]>125;this.$cellAt(this.w.$dead(d)[(320+((side?0:4))|0)],(x+((side?4:0))),(y-((side?60:66))),0.92,(y+0.6),(y+0.6),30,this.in,0,0,0.72,false);
 }}}if(out){this.$trash(false);
 }if((G.rig!=null)){this.D.$truck(G.rig,dk);
 this.D.$loose(G.rig);
@@ -9367,8 +9404,19 @@ $set$2(k,v){if((k==="cam")){let c=this.g.cam;0;
 return;}if((k==="big")){let b=null;for(const p of this.w.place){if((!p.yard&&(((b==null)||((((p.x1-p.x0))*((p.y1-p.y0)))>(((b.x1-b.x0))*((b.y1-b.y0)))))))){b=p;
 }}this.$jump((((b.x0+b.x1))/2),((((b.y0+b.y1))/2)-35));
 0;
-return;}if((k==="slay")){while(((this.g.nz>0)&&(v-->0))){let i=this.g.nz-1|0;this.g.$kill(i);
-this.g.$drop(i);
+return;}if((k==="cast")){this.g.nz=0;
+let kn=new Int32Array([0,1,4,5,9]);let n=0;for(let f=12;f<21;f++){for(let t=0;t<4000;t++){let kd=kn[(t%5|0)];let q=this.g.$r$0();if((this.g.fo.$who(kd,q)!=f)){continue;}if(this.g.$spawn(((this.g.x-250)+Math.imul(((n%5|0)),125)),(this.g.y-(((n<5)?90:(-75)))))){let i=this.g.nz-1|0;this.g.zl[i]=(kd<<24>>24);
+this.g.fo.age[i]=0;
+this.g.fo.doing[i]=0;
+this.g.zsd[i]=q;
+this.g.zcr[i]=(this.g.zrun[i]=false);
+this.g.zst[i]=((((v>0)?1:0))<<24>>24);
+this.g.zw[i]=0;
+this.g.zt[i]=99;
+this.g.za[i]=(1.2+(((n%3|0))*0.35));
+}n++;
+break;}}0;
+return;}if((k==="slay")){while(((this.g.nz>0)&&(v-->0))){this.g.$kill((this.g.nz-1|0));
 }return;}if((k==="road")){this.$drive();
 this.M.run=3;
 return;}if(((this.g.rig!=null)&&k.startsWith("r."))){let R=this.g.rig;k=k.substring(2);

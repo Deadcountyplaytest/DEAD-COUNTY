@@ -1,7 +1,7 @@
 // What the engine leans on, in the browser: small stand-ins for the few Java things it uses, and the graphics bridge.
 const hyp=(a,b)=>Math.sqrt(a*a+b*b),nano=()=>performance.now()*1e6,nul=n=>new Array(n).fill(null),acopy=(a,i,b,j,n)=>{if(a===b)b.copyWithin(j,i,i+n);else for(let k=0;k<n;k++)b[j+k]=a[i+k];};
 const jf=v=>{v=Number.isInteger(v)?v:+v.toPrecision(7);return Number.isInteger(v)?v+".0":""+v;};
-const J={bitCount(v){let n=0;for(v>>>=0;v;v&=v-1)n++;return n;},toHexString:v=>(v>>>0).toString(16),copyOf(a,n){const b=new a.constructor(n);b.set(a.subarray(0,Math.min(n,a.length)));return b;},valueOf:v=>""+v};
+const J={bitCount(v){let n=0;for(v>>>=0;v;v&=v-1)n++;return n;},toHexString:v=>(v>>>0).toString(16),copyOf(a,n){if(Array.isArray(a)){const c=a.slice(0,n);while(c.length<n)c.push(null);return c;}const b=new a.constructor(n);b.set(a.subarray(0,Math.min(n,a.length)));return b;},valueOf:v=>""+v};
 class J_RuntimeException extends Error{constructor(m){super(m);}}
 class J_StringBuilder{constructor(){this.s="";}append(v){this.s+=v;return this;}toString(){return this.s;}setLength(n){this.s=this.s.substring(0,n);}charCodeAt(i){return this.s.charCodeAt(i);}get length(){return this.s.length;}}
 class J_HashMap{constructor(){this.m=new Map();}get(k){const v=this.m.get(k);return v===undefined?null:v;}put(k,v){this.m.set(k,v);}}
