@@ -2474,7 +2474,8 @@ this.g.stop=Math.max(this.g.stop,(big?0.055:0.03));
 let side=(this.step==0)?1:((this.step==1)?(-1):0);let px=c+((s*side)*0.8);let py=s-((c*side)*0.8);this.g.rcx+=(px*((big?13:7)));
 this.g.rcy+=(py*((big?11:6)));
 this.g.shake=Math.max(this.g.shake,(big?4.5:1.6));
-this.g.host.$sound((big?76:75),1,(this.g.$r$2(0.93,1.06)*((C_Melee.$hv(k)?0.86:(((k==3)||(k==11))?1.18:1)))),0);
+if(big){this.g.cam.$jolt(c,s,(C_Melee.$hv(k)?0.95:0.55));
+}this.g.host.$sound((big?76:75),1,(this.g.$r$2(0.93,1.06)*((C_Melee.$hv(k)?0.86:(((k==3)||(k==11))?1.18:1)))),0);
 this.g.host.$sound(C_Melee$SND[k],(((k==5)||(k==6))?0.62:((C_Melee$CUT[k]>0.5)?0.7:0.42)),this.g.$r$2(0.8,0.9),0);
 this.g.host.$buzz((big?75:42));
 this.g.$wake(this.g.x,this.g.y,190);
@@ -2484,7 +2485,8 @@ this.g.stop=Math.max(this.g.stop,0.025);
 this.g.rcx+=(c*((big?10:6)));
 this.g.rcy+=(s*((big?9:5)));
 this.g.shake=Math.max(this.g.shake,(big?4:1.8));
-this.g.host.$sound(75,(big?0.8:0.5),this.g.$r$2(0.95,1.05),0);
+if(big){this.g.cam.$jolt(c,s,0.7);
+}this.g.host.$sound(75,(big?0.8:0.5),this.g.$r$2(0.95,1.05),0);
 this.g.host.$buzz((big?65:38));
 this.$wear((((k==2)||C_Melee.$hv(k))?0.35:0.6));
 }else {if(last){let d=this.w.$ray(this.g.x,this.g.y,c,s,C_Melee$REACH[k]);this.g.shake=Math.max(this.g.shake,2);
@@ -2808,7 +2810,8 @@ let d0=hyp((X-this.g.x),(Y-this.g.y));this.g.host.$sound(67,1,this.g.$r$2(0.95,1
 this.g.host.$buzz(120);
 this.g.shake=Math.max(this.g.shake,(16*((1-Math.min(0.75,(d0/900))))));
 this.g.stop=Math.max(this.g.stop,0.05);
-this.g.gr.$mark(66,X,(Y+31),1.05,this.g.$r$2((-0.5),0.5),1,0.05);
+if((d0<900)){let q=Math.max(1,d0);this.g.cam.$jolt((((this.g.x-X))/q),(((this.g.y-Y))/q),(1.7*((1-(d0/1000)))));
+}this.g.gr.$mark(66,X,(Y+31),1.05,this.g.$r$2((-0.5),0.5),1,0.05);
 this.g.scare=1;
 this.g.lt.$puff(X,Y,620);
 this.g.sm.$blast(X,Y);
@@ -3227,7 +3230,7 @@ this.g.paths.$again();
 for(let i=this.g.nz-1|0;i>=0;i--){let p=this.w.$at$2(this.g.zx[i],this.g.zy[i]);if((((p!=null)&&this.clean[p.id])||(hyp((this.g.zx[i]-this.g.x),(this.g.zy[i]-this.g.y))<560))){this.g.$drop(i);
 }}for(let i=0;i<this.g.fo.bed.length;i++){if(this.clean[this.g.sm.pl[i]]){this.g.fo.bed[i]=false;
 }}if((hyp((X-this.g.x),(Y-this.g.y))>900)){for(let i=0;i<5;i++){this.g.mind.$band((4+(((this.g.$r$0()*6))|0)|0),1000,2600,false,0,3.14);
-}for(let i=0;i<14;i++){this.g.$scatter(800,2400);
+}for(let i=0;i<14;i++){this.g.$scatter(980,2400);
 }}this.keep=60;
 return true;
 }
@@ -3285,7 +3288,7 @@ this.z[i]+=0.5;
 }}
 $update(dt){let t=this.g.t;let st=(1+(1.5*this.g.sky.storm))+(0.7*this.g.sky.rain);let a=((Math.sin((t*0.23))+Math.sin(((t*0.37)+1.7)))+(0.6*Math.sin(((t*0.91)+0.4))));this.gust+=((((((((a>1.15)?(((a-1.15))*1.5):0))*st)+(0.1*st))-this.gust))*Math.min(1,(dt*2.2)));
 this.wet+=(((this.g.sky.rain-this.wet))*Math.min(1,(dt*0.05)));
-let ride=(this.g.rig!=null)&&(this.g.rig.cam>0.2);let W=ride?1500:700;let H=ride?760:420;let in$=ride?520:60;let step=((this.g.kind>5)&&(this.g.home==null))&&(this.g.dead==0);for(let i=0;i<84;i++){let ex=this.x[i]-this.g.x;let ey=this.y[i]-this.g.y;if(((Math.abs(ex)>W)||(Math.abs(ey)>H))){if((this.x[i]>1.0E8)){this.$lay(i,(this.g.x+this.g.$r$2((-W),W)),(this.g.y+this.g.$r$2((-H),H)));
+let ride=(this.g.rig!=null)&&(this.g.rig.cam>0.2);let W=ride?1500:900;let H=ride?760:500;let in$=ride?520:60;let step=((this.g.kind>5)&&(this.g.home==null))&&(this.g.dead==0);for(let i=0;i<84;i++){let ex=this.x[i]-this.g.x;let ey=this.y[i]-this.g.y;if(((Math.abs(ex)>W)||(Math.abs(ey)>H))){if((this.x[i]>1.0E8)){this.$lay(i,(this.g.x+this.g.$r$2((-W),W)),(this.g.y+this.g.$r$2((-H),H)));
 continue;}let side=Math.abs(ex)>W;for(let n=0;n<3;n++){if(this.$lay(i,(side?(this.g.x-(Math.sign(ex)*((W-this.g.$r$2(4,in$))))):(this.g.x+this.g.$r$2((-W),W))),(side?(this.g.y+this.g.$r$2((-H),H)):(this.g.y-(Math.sign(ey)*((H-this.g.$r$2(4,(in$*0.6))))))))){break;}}if(((Math.abs((this.x[i]-this.g.x))>W)||(Math.abs((this.y[i]-this.g.y))>H))){this.x[i]=1.0E9;
 }continue;}let L=C_Litter$LIFT[this.k[i]]*((1-((0.6*this.wet)*(((this.k[i]<2)?1:0.5)))));let local=this.gust*(((1+(0.55*Math.sin(((this.x[i]*0.006)-(t*2.1)))))+(0.3*Math.sin(((this.y[i]*0.011)+(t*1.3))))));if(((step&&(((ex*ex)+((ey*ey)*1.5))<676))&&(this.z[i]<8))){this.vx[i]+=((this.g.vx*0.5)+this.g.$r$2((-50),50));
 this.vy[i]+=((this.g.vy*0.4)+this.g.$r$2((-30),30));
@@ -3782,7 +3785,7 @@ this.g.host.$sound(88,(0.9*((1-(close/980)))),this.$r(0.95,1.05),(this.g.$pan(m.
 this.g.hl.$say("STAY OUT OF SIGHT",true);
 this.g.hl.$say("THAT'S A HERD",true);
 }this.age_+=dt;
-if((((d<=40)||(this.age_>200))||(hyp((m.ax[p]-this.g.x),(m.ay[p]-this.g.y))>2300))){for(let i=this.g.nz-1|0;i>=0;i--){if(((m.pack[i]==p)&&(this.doing[i]==3))){if((hyp((this.g.zx[i]-this.g.x),(this.g.zy[i]-this.g.y))>850)){this.g.$drop(i);
+if((((d<=40)||(this.age_>200))||(hyp((m.ax[p]-this.g.x),(m.ay[p]-this.g.y))>2300))){for(let i=this.g.nz-1|0;i>=0;i--){if(((m.pack[i]==p)&&(this.doing[i]==3))){if((hyp((this.g.zx[i]-this.g.x),(this.g.zy[i]-this.g.y))>1050)){this.g.$drop(i);
 }else {this.doing[i]=0;
 m.pack[i]=0;
 this.g.zw[i]=1;
@@ -5420,6 +5423,103 @@ let C_Dash$P_CLOSE=10;
 let C_Dash$P_BELT=11;
 let C_Dash$P_RAD=12;
 let C_Dash$P_CAP=13;
+class C_Cam{
+constructor(g){
+this.g=null;this.run=0;this.crowd=0;this.sneak=0;this.knife=0;this.room=0;this.openX=0;this.openY=0;this.sprint=0;this.want=0;this.wx=0;this.wy=0;this.n=0;this.tick=0;this.q=null;this.jx=0;this.jy=0;this.pz=0;this.jvx=0;this.jvy=0;this.pv=0;this.slow=0;this.slowT=0;this.last=0;this.quiet=0;this.lx=0;this.ly=0;this.foes=0;this.kills=0;
+this.room=384;
+this.want=384;
+this.q=new Float32Array(5);
+this.last=-99;
+this.g=g;
+}
+$hw(e){let m=((((1+(0.13*this.run))+(0.13*this.crowd))-(0.14*this.sneak))-(0.17*this.knife))-(0.09*this.slow);m=Math.max(0.7,Math.min(1.2,m));
+let out=681*m;let ins=this.room*((((((1+(0.05*this.run))+(0.06*this.crowd))-(0.08*this.sneak))-(0.17*this.knife))-(0.09*this.slow)));return ((out+(((ins-out))*e)))*((1-this.pz));
+}
+static $go(v,to,up,dn,dt){let d=to-v;return v+(d*((1-Math.exp(((-dt)*(((d>0)?up:dn)))))));
+}
+$update(dt){let sp=hyp(this.g.vx,this.g.vy);let ride=(this.g.rig!=null)&&this.g.rig.in;let up=(this.g.dead==0)&&!ride;this.sprint=(((up&&(sp>150))&&!this.g.aon)?Math.min(1,(this.sprint+(dt*1.6))):Math.max(0,(this.sprint-(dt*2.5))));
+this.run=C_Cam.$go(this.run,((this.sprint>=0.6)?1:0),1.5,1.1,dt);
+this.n=0;
+for(let i=0;i<this.g.nz;i++){if(((((this.g.zst[i]==1)&&(this.g.zh[i]>0))&&(Math.abs((this.g.zx[i]-this.g.x))<640))&&(Math.abs((this.g.zy[i]-this.g.y))<460))){this.n++;
+}}this.crowd=C_Cam.$go(this.crowd,(up?Math.max(0,Math.min(1,(((this.n-4|0))/10))):0),1.1,0.45,dt);
+let kn=this.g.sn.vic>=0;this.knife=C_Cam.$go(this.knife,(kn?1:0),5.5,2.2,dt);
+this.sneak=C_Cam.$go(this.sneak,((up&&((this.g.sn.$creeping()||kn)))?1:0),1.8,1.8,dt);
+if((((this.tick++&7))==0)){this.$feel();
+}this.room=C_Cam.$go(this.room,this.want,2.2,2.2,dt);
+this.openX=C_Cam.$go(this.openX,(up?this.wx:0),1.9,1.9,dt);
+this.openY=C_Cam.$go(this.openY,(up?this.wy:0),1.9,1.9,dt);
+this.$fight(dt);
+for(let k=0;k<2;k++){let h=dt/2;this.jvx+=(((((-900)*this.jx)-(34*this.jvx)))*h);
+this.jvy+=(((((-900)*this.jy)-(34*this.jvy)))*h);
+this.pv+=(((((-620)*this.pz)-(36*this.pv)))*h);
+this.jx+=(this.jvx*h);
+this.jy+=(this.jvy*h);
+this.pz+=(this.pv*h);
+}}
+$walls(p,dx,dy,m){let x=this.g.x;let y=this.g.y+31;if((dx>0)){m=Math.min(m,(((p.x1-x))/dx));
+}else {if((dx<0)){m=Math.min(m,(((p.x0-x))/dx));
+}}if((dy>0)){m=Math.min(m,(((p.y1-y))/dy));
+}else {if((dy<0)){m=Math.min(m,(((p.y0-y))/dy));
+}}let o=p.wall;for(let i=0;i<o.length;(i=(i+4|0))){m=Math.min(m,C_World.$box$8(x,y,dx,dy,o[i],o[(i+1|0)],o[(i+2|0)],o[(i+3|0)]));
+}return Math.max(0,m);
+}
+$way(dx,dy){for(let i=0;i<5;i++){let a=((i-2|0))*0.34;let c=Math.cos(a);let s=Math.sin(a);let X=(dx*c)-(dy*s);let Y=(dx*s)+(dy*c);this.q[i]=((((this.g.home==null)?this.g.w.$ray(this.g.x,this.g.y,X,Y,330):this.$walls(this.g.home,X,Y,620)))*c);
+}for(let i=1;i<5;i++){for(let j=i;(j>0)&&(this.q[j]<this.q[(j-1|0)]);j--){let t=this.q[j];this.q[j]=this.q[(j-1|0)];
+this.q[(j-1|0)]=t;
+}}return this.q[2];
+}
+$feel(){let l=this.$way((-1),0);let r=this.$way(1,0);let u=this.$way(0,(-1));let d=this.$way(0,1);let ins=this.g.home!=null;if(ins){this.want=Math.max((345+(51*C_Engine.$st(110,300,(l+r)))),Math.min(Math.min(600,(340+(0.22*((this.g.home.x1-this.g.home.x0))))),(1.01*Math.max(((((l+r))/2)+86),((((((u+d))/2)+80))*2.166)))));
+}let k=ins?0.3:0.27;let m=90;this.wx=Math.max((-m),Math.min(m,(((Math.min(r,330)-Math.min(l,330)))*k)));
+this.wy=Math.max(((-m)*0.7),Math.min((m*0.7),((((Math.min(d,330)-Math.min(u,330)))*k)*0.8)));
+if((((this.wx*this.g.vx)<0)&&(Math.abs(this.g.vx)>70))){this.wx*=0.2;
+}if((((this.wy*this.g.vy)<0)&&(Math.abs(this.g.vy)>60))){this.wy*=0.2;
+}}
+$snap(){this.$feel();
+this.room=this.want;
+this.openX=this.wx;
+this.openY=this.wy;
+this.run=(this.crowd=(this.sneak=(this.knife=(this.slow=(this.sprint=0)))));
+this.jx=(this.jy=(this.jvx=(this.jvy=(this.pz=(this.pv=0)))));
+this.foes=0;
+this.kills=this.g.kills;
+this.slowT=0;
+}
+$jolt(dx,dy,k){this.jvx+=((dx*k)*620);
+this.jvy+=((dy*k)*520);
+this.pv+=(0.78*k);
+let m=1500;this.jvx=Math.max((-m),Math.min(m,this.jvx));
+this.jvy=Math.max((-m),Math.min(m,this.jvy));
+this.pv=Math.min(1.9,this.pv);
+}
+$fell(x,y){this.lx=x;
+this.ly=y;
+}
+$fight(dt){let k=this.g.kills-this.kills|0;this.kills=this.g.kills;
+if((k>0)){this.foes=(this.foes+k|0);
+}if((this.n>0)){this.quiet=0;
+}else {if((((this.quiet+=dt))>7)){this.foes=0;
+}}if(((((((((k>0)&&(this.n==0))&&(this.foes>=8))&&((this.g.t-this.last)>45))&&(this.g.dead==0))&&(this.g.sn.vic<0))&&(((this.g.rig==null)||!this.g.rig.in)))&&(hyp((this.lx-this.g.x),(this.ly-this.g.y))<560))){this.last=this.g.t;
+this.foes=0;
+this.slowT=1.15;
+}if((this.slowT>0)){this.slowT-=dt;
+this.slow=C_Cam.$go(this.slow,1,16,16,dt);
+}else {this.slow=C_Cam.$go(this.slow,0,4,4,dt);
+}if((this.slow<0.004)){this.slow=0;
+}}
+$time(){return 1-(0.74*this.slow);
+}
+$toX(){return (((this.lx-this.g.x))*0.35)*this.slow;
+}
+$toY(){return (((this.ly-this.g.y))*0.35)*this.slow;
+}
+}
+let C_Cam$OUT=681;
+let C_Cam$IN=384;
+let C_Cam$MOST=960;
+let C_Cam$FAR=330;
+let C_Cam$BIG=8;
+let C_Cam$HOLD=1.15;
+let C_Cam$REST=45;
 class C_Ground{
 constructor(w,b){
 this.w=null;this.cw=0;this.ch=0;this.n=0;this.ctl=null;this.seg=null;this.row=null;this.cnt=null;this.rows=0;this.nx=0;this.ny=0;this.surf=null;this.prog=0;this.tN=0;this.tS=0;this.tC=0;this.tQ=0;this.tG=0;this.fbo=0;this.ready=false;
@@ -5638,7 +5738,7 @@ this.g.hl.$give(6,1);
 }}this.g.body.bleed=0;
 this.g.body.heal+=60;
 for(let i=0;i<this.g.nz;i++){if((this.w.$at$2(this.g.zx[i],this.g.zy[i])!=null)){this.g.zh[i]=Math.min(this.g.zh[i],60);
-}}}return;}for(let i=this.g.nz-1|0;i>=0;i--){let a=this.g.zx[i]-this.g.x;let b=this.g.zy[i]-this.g.y;let d=hyp(a,b);if((d>640)){this.g.$drop(i);
+}}}return;}for(let i=this.g.nz-1|0;i>=0;i--){let a=this.g.zx[i]-this.g.x;let b=this.g.zy[i]-this.g.y;let d=hyp(a,b);if((d>1000)){this.g.$drop(i);
 continue;}if(((this.w.$at$2(this.g.zx[i],this.g.zy[i])==null)&&(this.g.body.hold!=i))){this.g.zst[i]=0;
 this.g.za[i]=Math.atan2(b,a);
 this.g.zt[i]=3;
@@ -5664,7 +5764,7 @@ let C_Siege$DUSK=20.3;
 let C_Siege$DAWN=5.7;
 class C_Game{
 constructor(w,h){
-this.w=null;this.host=null;this.paths=null;this.pace=0;this.wave=0;this.still=false;this.t=0;this.clock=0;this.hold=false;this.gloom=0;this.glow=0;this.sky=null;this.dark=null;this.lights=null;this.mind=null;this.body=null;this.sn=null;this.wr=null;this.hl=null;this.nl=null;this.gr=null;this.ml=null;this.bm=null;this.hv=null;this.lt=null;this.sm=null;this.nd=null;this.fo=null;this.siege=null;this.rig=null;this.dtNow=0;this.stop=0;this.rate=0;this.x=0;this.y=0;this.vx=0;this.vy=0;this.a=0;this.hp=0;this.hurt=0;this.dead=0;this.cr=0;this.ph=0;this.legs=0;this.raise=0;this.holdT=0;this.q=0;this.kind=0;this.kick=0;this.shake=0;this.light=false;this.wantFire=false;this.lx=0;this.ly=0;this.ax=0;this.ay=0;this.lon=false;this.aon=false;this.mag=0;this.kills=0;this.ar=null;this.wp=0;this.auto=false;this.held=false;this.swap=0;this.queue=0;this.focus=0;this.heat=0;this.aimA=0;this.rcx=0;this.rcy=0;this.lastA=0;this.swapped=false;this.tail=false;this.lock=0;this.flashK=0;this.lkx=0;this.lky=0;this.bal=null;this.bg=null;this.hT=null;this.zsd=null;this.zwn=null;this.hxs=null;this.hys=null;this.hzs=null;this.hba=null;this.hr=null;this.hk=null;this.hc=null;this.hN=0;this.hH=0;this.hp_=null;this.ex_=null;this.ey_=null;this.ea_=null;this.eN=0;this.eH=0;this.bx_=0;this.by_=0;this.ba=0;this.bav=0;this.bl=0;this.blv=0;this.bw=0;this.bDip=0;this.reach=null;this.cool=0;this.reload=0;this.step=0;this.flash=0;this.lastShot=0;this.combo=0;this.awr=0;this.pose=0;this.upRow=0;this.upCol=0;this.upSheet=0;this.upA=0;this.resid=0;this.mx=0;this.my=0;this.mh=0;this.fx_=0;this.fy_=0;this.god=false;this.nz=0;this.zx=null;this.zy=null;this.zvx=null;this.zvy=null;this.za=null;this.zp=null;this.zh=null;this.zt=null;this.zk=null;this.zs=null;this.zf=null;this.zw=null;this.zg=null;this.zko=null;this.zkl=null;this.zkf=null;this.zb=null;this.cz=null;this.cvz=null;this.cb=null;this.zl=null;this.zst=null;this.zrun=null;this.zcr=null;this.nc=0;this.cHead=0;this.cx=null;this.cy=null;this.ca=null;this.ct=null;this.cvx=null;this.cvy=null;this.cf=null;this.cl=null;this.nb=0;this.bHead=0;this.bx=null;this.by=null;this.bs=null;this.br=null;this.bt=null;this.bk=null;this.pHead=0;this.px=null;this.py=null;this.pz=null;this.pvx=null;this.pvy=null;this.pvz=null;this.pl=null;this.pm=null;this.ps=null;this.pa=null;this.pk=null;this.head=null;this.next=null;this.hw=0;this.hh=0;this.seed=0;this.turnT=0;this.lockT=0;this.fireX=0;this.fireY=0;this.coT=0;this.cGone=null;this.cFlat=null;this.cDark=null;this.cOut=null;this.cAlarm=null;this.cShake=null;this.cKnock=null;this.cNear=null;this.cTire=null;this.snap=0;this.sc_=null;this.quick=0;this.qx=0;this.qy=0;this.trx0=0;this.try0=0;this.trx1=0;this.try1=0;this.trT=0;this.rx_=null;this.ry_=null;this.rvx=null;this.rvy=null;this.rt=null;this.scare=0;this.tubeWas=0;this.home=null;this.inn=0;this.sh=null;this.shN=0;this.stuckIn=false;this.kdx=0;this.kdy=0;this.khs=false;this.cg=null;this.who=0;this.shuf=0;this.zfl=null;this.zx_=null;this.zmv=null;this.zd=null;
+this.w=null;this.host=null;this.paths=null;this.pace=0;this.wave=0;this.still=false;this.t=0;this.clock=0;this.hold=false;this.gloom=0;this.glow=0;this.sky=null;this.dark=null;this.lights=null;this.mind=null;this.body=null;this.sn=null;this.wr=null;this.hl=null;this.nl=null;this.gr=null;this.ml=null;this.bm=null;this.hv=null;this.lt=null;this.sm=null;this.nd=null;this.fo=null;this.siege=null;this.rig=null;this.dtNow=0;this.stop=0;this.rate=0;this.x=0;this.y=0;this.vx=0;this.vy=0;this.a=0;this.hp=0;this.hurt=0;this.dead=0;this.cr=0;this.ph=0;this.legs=0;this.raise=0;this.holdT=0;this.q=0;this.kind=0;this.kick=0;this.shake=0;this.light=false;this.wantFire=false;this.lx=0;this.ly=0;this.ax=0;this.ay=0;this.lon=false;this.aon=false;this.mag=0;this.kills=0;this.ar=null;this.wp=0;this.auto=false;this.held=false;this.swap=0;this.queue=0;this.focus=0;this.heat=0;this.aimA=0;this.rcx=0;this.rcy=0;this.lastA=0;this.swapped=false;this.tail=false;this.lock=0;this.flashK=0;this.lkx=0;this.lky=0;this.bal=null;this.bg=null;this.hT=null;this.zsd=null;this.zwn=null;this.hxs=null;this.hys=null;this.hzs=null;this.hba=null;this.hr=null;this.hk=null;this.hc=null;this.hN=0;this.hH=0;this.hp_=null;this.ex_=null;this.ey_=null;this.ea_=null;this.eN=0;this.eH=0;this.bx_=0;this.by_=0;this.ba=0;this.bav=0;this.bl=0;this.blv=0;this.bw=0;this.bDip=0;this.reach=null;this.cool=0;this.reload=0;this.step=0;this.flash=0;this.lastShot=0;this.combo=0;this.awr=0;this.pose=0;this.upRow=0;this.upCol=0;this.upSheet=0;this.upA=0;this.resid=0;this.mx=0;this.my=0;this.mh=0;this.fx_=0;this.fy_=0;this.god=false;this.nz=0;this.zx=null;this.zy=null;this.zvx=null;this.zvy=null;this.za=null;this.zp=null;this.zh=null;this.zt=null;this.zk=null;this.zs=null;this.zf=null;this.zw=null;this.zg=null;this.zko=null;this.zkl=null;this.zkf=null;this.zb=null;this.cz=null;this.cvz=null;this.cb=null;this.zl=null;this.zst=null;this.zrun=null;this.zcr=null;this.nc=0;this.cHead=0;this.cx=null;this.cy=null;this.ca=null;this.ct=null;this.cvx=null;this.cvy=null;this.cf=null;this.cl=null;this.nb=0;this.bHead=0;this.bx=null;this.by=null;this.bs=null;this.br=null;this.bt=null;this.bk=null;this.pHead=0;this.px=null;this.py=null;this.pz=null;this.pvx=null;this.pvy=null;this.pvz=null;this.pl=null;this.pm=null;this.ps=null;this.pa=null;this.pk=null;this.head=null;this.next=null;this.hw=0;this.hh=0;this.seed=0;this.turnT=0;this.lockT=0;this.fireX=0;this.fireY=0;this.coT=0;this.cGone=null;this.cFlat=null;this.cDark=null;this.cOut=null;this.cAlarm=null;this.cShake=null;this.cKnock=null;this.cNear=null;this.cTire=null;this.snap=0;this.sc_=null;this.quick=0;this.qx=0;this.qy=0;this.trx0=0;this.try0=0;this.trx1=0;this.try1=0;this.trT=0;this.rx_=null;this.ry_=null;this.rvx=null;this.rvy=null;this.rt=null;this.scare=0;this.tubeWas=0;this.cam=null;this.home=null;this.inn=0;this.sh=null;this.shN=0;this.stuckIn=false;this.kdx=0;this.kdy=0;this.khs=false;this.cg=null;this.who=0;this.shuf=0;this.zfl=null;this.zx_=null;this.zmv=null;this.zd=null;
 this.pace=1;
 this.wave=70;
 this.clock=21.5;
@@ -5766,6 +5866,7 @@ this.zd=new Float32Array(700);
 this.next.fill((-1));
 this.w=w;
 this.sn=new C_Sneak(this);
+this.cam=new C_Cam(this);
 this.ar=new C_Arms(this);
 this.wr=new C_Wrecks(this);
 this.gr=new C_Gore(this);
@@ -5799,7 +5900,7 @@ this.fireY=w.py;
 this.mind=new C_Mind(this);
 this.fo=new C_Folk(this);
 for(let i=0;i<9;i++){this.mind.$band((4+(((this.$r$0()*6))|0)|0),1000,3400,false,0,3.14);
-}for(let i=0;i<24;i++){this.$scatter(620,3200);
+}for(let i=0;i<24;i++){this.$scatter(960,3200);
 }this.mind.$litter(14);
 for(const p of w.place){for(let i=0;i<p.zk.length;i++){if(this.$spawn(p.zx[i],p.zy[i])){let k=this.nz-1|0;this.zl[k]=(p.zk[i]<<24>>24);
 this.zh[k]=100;
@@ -6037,11 +6138,11 @@ this.zw[i]=((this.zl[i]>3)?this.$r$2(0.68,0.9):this.$r$2(0.8,1.2));
 this.fo.$born(i);
 return true;
 }
-$horde(n){let d=this.$r$2(0,6.28);let two=(this.$dk()>0.5)&&(n>12);for(let k=0;(n>3)&&(k<8);k++){let m=Math.min(n,(5+(((this.$r$0()*5))|0)|0));if(this.mind.$band(m,720,1200,true,(d+(((two&&((k%2|0)==1))?this.$r$2(1.8,2.8):0))),0.45)){n=(n-m|0);
-}}for(let k=0;(k<Math.imul(n,6))&&(n>0);k++){let q=d+this.$r$2((-0.7),0.7);let R=this.$r$2(720,1250);let X=this.x+(Math.cos(q)*R);let Y=this.y+(Math.sin(q)*R);if(((((((X<(this.w.x0+130|0))||(Y<(this.w.y0+130|0)))||(X>(this.w.X1-130)))||(Y>(this.w.Y1-130)))||this.w.$hits(X,Y,14))||(this.w.$at$2(X,Y)!=null))){continue;}if(!this.$spawn(X,Y)){break;}this.zst[(this.nz-1|0)]=1;
+$horde(n){let d=this.$r$2(0,6.28);let two=(this.$dk()>0.5)&&(n>12);for(let k=0;(n>3)&&(k<8);k++){let m=Math.min(n,(5+(((this.$r$0()*5))|0)|0));if(this.mind.$band(m,1150,1600,true,(d+(((two&&((k%2|0)==1))?this.$r$2(1.8,2.8):0))),0.45)){n=(n-m|0);
+}}for(let k=0;(k<Math.imul(n,6))&&(n>0);k++){let q=d+this.$r$2((-0.7),0.7);let R=this.$r$2(990,1600);let X=this.x+(Math.cos(q)*R);let Y=this.y+(Math.sin(q)*R);if(((((((X<(this.w.x0+130|0))||(Y<(this.w.y0+130|0)))||(X>(this.w.X1-130)))||(Y>(this.w.Y1-130)))||this.w.$hits(X,Y,14))||(this.w.$at$2(X,Y)!=null))){continue;}if(!this.$spawn(X,Y)){break;}this.zst[(this.nz-1|0)]=1;
 this.mind.lost[(this.nz-1|0)]=(-14);
 n--;
-}while(((n-->0)&&this.$scatter(700,1500))){this.zst[(this.nz-1|0)]=1;
+}while(((n-->0)&&this.$scatter(980,1700))){this.zst[(this.nz-1|0)]=1;
 this.mind.lost[(this.nz-1|0)]=(-14);
 }this.host.$sound(3,0.9,0.8,0);
 this.host.$sound(5,0.7,0.75,0);
@@ -6360,7 +6461,8 @@ let wd=this.ar.$wide();let sp=(((0.003+(((wd*((1-f0)))*((1-f0)))*((many?0.4:1)))
 this.blv+=(rf?900:700);
 this.rcx-=((dx*((rf?5.2:4)))*kc);
 this.rcy-=((dy*((rf?4:3)))*kc);
-if((!xb&&!can)){this.scare=1;
+{let j=(k==13)?1.25:(((k==0)||(k==4))?1:(((k==1)||(k==11))?0.7:0));if((j>0)){this.cam.$jolt((-dx),(-dy),j);
+}}if((!xb&&!can)){this.scare=1;
 }for(let n=0;n<C_Arms$SHOT[k];n++){this.$ray(((n==0)?A:(A+(((((this.$r$0()+this.$r$0())-1))*wd)*1.15))),n,k,f0);
 }this.ar.$fired();
 if(!xb){this.$part(12,(this.mx+(dx*18)),(this.my+(dy*12)),this.mh,(dx*70),(dy*52),14,0.8,(this.$r$2(9,15)*Math.min(1.5,kc)));
@@ -6515,6 +6617,7 @@ this.cvy[c]=(this.kdy*((this.khs?200:130)));
 let dn=this.zko[i]>0;if((dn&&((this.zkl[i]-this.zko[i])>0.3))){this.ct[c]=5;
 }this.cf[c]=((dn&&!this.khs)?(this.zkf[i]?3:0):(this.zcr[i]?1:(this.khs?2:((((this.kdx*Math.cos(this.za[i]))+(this.kdy*Math.sin(this.za[i])))>0.2)?3:0))));
 this.kills++;
+this.cam.$fell(this.zx[i],this.zy[i]);
 this.ml.$killed();
 this.gr.$death(this.zx[i],(this.zy[i]+26),this.kdx,this.kdy,this.khs);
 this.hl.$loot(this.zx[i],this.zy[i]);
@@ -7167,7 +7270,7 @@ let w=this.E.$wide("TEST VERSION",(12*this.p));this.E.fnt=0;
 let r=this.W-(30*this.p);let by=this.H-(34*this.p);this.E.$shape(((r-w)-(20*this.p)),by,(w+(20*this.p)),(21*this.p),(2*this.p),0,0.02,0.02,0.025,(0.62*this.al));
 this.E.$shape(((r-w)-(20*this.p)),by,(3*this.p),(21*this.p),0,0,C_Menu$EMBER[0],C_Menu$EMBER[1],C_Menu$EMBER[2],this.al);
 this.$h("TEST VERSION",(r-(8*this.p)),(by+(2.4*this.p)),12,2,C_Menu$BONE,1);
-this.$b("0.55",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
+this.$b("0.56",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
 this.$hit(12,(r-(90*this.p)),(by-(22*this.p)),(96*this.p),(48*this.p));
 }
 $head(a,c){this.$h(a,(48*this.p),(22*this.p),27,0,C_Menu$BONE,1);
@@ -7260,7 +7363,7 @@ this.$point("SHUT, BOARD UP, PUSH","Shut a door, nail boards over it, or shove f
 if(alone){this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 this.$slab(15,"PAGE 2",(x+(118*this.p)),(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 }}
-$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.55");
+$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.56");
 let x=48*this.p;let w=this.W-(96*this.p);let y=this.$para("Dead County is an open-world zombie survival game set in one big, broken Southern county. You decide where to go, what to risk and when to run.",x,(94*this.p),(w*0.92),13.4,0.95);y=this.$para("The full game is planned around a big map, looting, crafting, driving, building a base and staying alive through hunger, weather and the dark. Survive the Night is the free demo: one house, what you can find in it, and everything that wants in.",x,(y+(9*this.p)),(w*0.92),13.4,0.95);
 this.$para("Nothing in this version costs money, and it's still being worked on.",x,(y+(9*this.p)),(w*0.92),12,0.8);
 this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
@@ -7271,7 +7374,7 @@ this.$item(9,"RESUME",x,(104*this.p),21);
 this.$item(4,"SETTINGS",x,(146*this.p),21);
 this.$item(2,"HOW TO PLAY",x,(188*this.p),21);
 this.$item(10,"MAIN MENU",x,(230*this.p),21);
-this.$b("TEST VERSION 0.55",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
+this.$b("TEST VERSION 0.56",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
 this.$hit(12,(x-(10*this.p)),(this.H-(46*this.p)),(170*this.p),(40*this.p));
 }
 $bar(id,s,lo,hi,v,x,y,w){this.$h(s,x,y,14,0,C_Menu$BONE,1);
@@ -7310,7 +7413,7 @@ let C_Menu$ROAM=11;
 let C_Menu$CRAFT=12;
 let C_Menu$BASE=13;
 let C_Menu$PARTS=14;
-let C_Menu$VER="0.55";
+let C_Menu$VER="0.56";
 let C_Menu$DEMO=false;
 let C_Menu$TAG="TEST VERSION";
 let C_Menu$NB=56;
@@ -7550,6 +7653,7 @@ this.g.clock=16.8;
 this.g.rate=0.009090909;
 for(let i=0;i<3;i++){this.g.$update(0.016666668);
 }this.in=0;
+this.g.cam.$snap();
 this.camx=this.g.x;
 this.camy=this.g.y;
 this.idL=(this.idR=(-1));
@@ -7563,6 +7667,7 @@ if(night){this.g.siege=new C_Siege(this.g,((((Math.trunc(nano()/1000)%997))|0)+t
 }for(let i=0;i<3;i++){this.g.$update(0.016666668);
 }if(night){this.g.siege.note=5;
 }this.in=this.g.inn;
+this.g.cam.$snap();
 this.camx=this.g.x;
 this.camy=this.g.y;
 this.idL=(this.idR=(-1));
@@ -7626,9 +7731,9 @@ this.$err("size");
 this.camx=this.g.x;
 this.camy=this.g.y;
 }
-$zoom(){let e=(this.in*this.in)*((3-(2*this.in)));this.hw=(545-(225*e));
+$zoom(){let e=(this.in*this.in)*((3-(2*this.in)));this.hw=((this.g==null)?681:this.g.cam.$hw(e));
 let R=(this.g==null)?null:this.g.rig;if(((R!=null)&&(R.cam>0.001))){let s=Math.min(1,(R.$speed()/15));this.wideR+=(((s-this.wideR))*0.02);
-this.hw+=(((150+(215*this.wideR)))*C_Engine.$st(0,1,R.cam));
+this.hw+=((((735+(205*this.wideR))-this.hw))*C_Engine.$st(0,1,R.cam));
 }else {this.wideR=0;
 }this.hh=((this.hw*this.H)/this.W);
 }
@@ -7660,7 +7765,8 @@ this.g.lon=(this.idL>=0);
 this.g.aon=(this.idR>=0);
 if(play){this.$input();
 }let tu=nano();this.g.pace=this.pace;
-if(play){this.g.$update(dt);
+if(play){this.g.cam.$update(dt);
+this.g.$update((dt*this.g.cam.$time()));
 if((((this.g.siege!=null)&&this.g.siege.over)&&(this.M.next<0))){this.g.siege.over=false;
 this.M.$ended();
 }if(this.g.hv.due){this.$keep();
@@ -7673,8 +7779,11 @@ this.$sky();
 this.in=this.g.inn;
 if((this.g.home!=null)){this.last_=this.g.home;
 }this.$zoom();
-let la_=(((this.g.aon&&!this.g.ml.out)?(115*this.g.ar.$glass()):(this.g.aon?58:46)))*((1-(0.45*this.in)));let sp=hyp(this.g.vx,this.g.vy);let tx=(this.g.x+(0*this.in))+((this.g.aon?(Math.cos(this.g.a)*la_):(this.g.vx*0.34)));let ty=this.g.y+((this.g.aon?((Math.sin(this.g.a)*la_)*0.62):(this.g.vy*0.28)));ty-=(16*this.in);
-if(((this.g.rig!=null)&&this.g.rig.in)){let R=this.g.rig;let s=Math.min(1,(R.$speed()/14))*(((R.v<0)?0.5:1));let n=hyp(R.vx,R.vy)+0.01;this.leadX+=(((((((R.vx/n)*s)*this.hw)*0.52)-this.leadX))*Math.min(1,(dt*1.9)));
+let gn_=this.g.aon&&!this.g.ml.out;let la_=Math.min((((gn_?(155*this.g.ar.$glass()):(this.g.aon?64:46)))*((1-(0.45*this.in)))),Math.max(60,(960-this.hw)));let sp=hyp(this.g.vx,this.g.vy);let tx=(this.g.x+(0*this.in))+((this.g.aon?(Math.cos(this.g.a)*la_):(this.g.vx*0.34)));let ty=this.g.y+((this.g.aon?((Math.sin(this.g.a)*la_)*0.62):(this.g.vy*0.28)));ty-=(16*this.in);
+{let o=(this.g.cam.slow>0)?(1-this.g.cam.slow):1;o*=(gn_?0.45:1);
+tx+=((this.g.cam.openX*o)+this.g.cam.$toX());
+ty+=((this.g.cam.openY*o)+this.g.cam.$toY());
+}if(((this.g.rig!=null)&&this.g.rig.in)){let R=this.g.rig;let s=Math.min(1,(R.$speed()/14))*(((R.v<0)?0.5:1));let n=hyp(R.vx,R.vy)+0.01;this.leadX+=(((((((R.vx/n)*s)*this.hw)*0.52)-this.leadX))*Math.min(1,(dt*1.9)));
 this.leadY+=(((((((R.vy/n)*s)*this.hh)*0.46)-this.leadY))*Math.min(1,(dt*1.9)));
 tx=(R.$wx(0.2,0)+this.leadX);
 ty=((R.$wy(0.2,0)-14)+this.leadY);
@@ -7690,8 +7799,8 @@ ty+=((this.g.sn.pk*this.g.sn.nx)*105);
 this.camy+=(((ty-this.camy))*k);
 this.camx=Math.max(((this.w.x0+this.hw)+30),Math.min(((this.w.X1-this.hw)-30),this.camx));
 this.camy=Math.max(((this.w.y0+this.hh)+30),Math.min(((this.w.Y1-this.hh)-30),this.camy));
-let ox=this.camx;let oy=this.camy;this.camx+=(this.g.rcx+((Math.sin((this.g.t*61))*this.g.shake)*0.55));
-this.camy+=(this.g.rcy+((Math.cos((this.g.t*53))*this.g.shake)*0.45));
+let ox=this.camx;let oy=this.camy;this.camx+=((this.g.cam.jx+this.g.rcx)+((Math.sin((this.g.t*61))*this.g.shake)*0.55));
+this.camy+=((this.g.cam.jy+this.g.rcy)+((Math.cos((this.g.t*53))*this.g.shake)*0.45));
 let t1=nano();this.$gather(dt);
 this.$shadows();
 this.brain+=(((((((nano()-t1))/1000000)+this.upd)-this.brain))*0.06);
@@ -9254,7 +9363,13 @@ if((stuck>400)){break;}if(((show>0)&&((f%show|0)==0))){this.$frame(0.016666668);
 }else {this.g.$update(0.016666668);
 }}return ((((((((((((((("route: point ")+((i/2|0))))+(" of ")))+((p.length/2|0))))+(" after ")))+((f/60|0))))+("s, top ")))+jf(top)))+((((stuck>400)?" STUCK":"")));
 }
-$set$2(k,v){if((k==="road")){this.$drive();
+$set$2(k,v){if((k==="cam")){let c=this.g.cam;0;
+return;}if((k==="big")){let b=null;for(const p of this.w.place){if((!p.yard&&(((b==null)||((((p.x1-p.x0))*((p.y1-p.y0)))>(((b.x1-b.x0))*((b.y1-b.y0)))))))){b=p;
+}}this.$jump((((b.x0+b.x1))/2),((((b.y0+b.y1))/2)-35));
+0;
+return;}if((k==="slay")){while(((this.g.nz>0)&&(v-->0))){let i=this.g.nz-1|0;this.g.$kill(i);
+this.g.$drop(i);
+}return;}if((k==="road")){this.$drive();
 this.M.run=3;
 return;}if(((this.g.rig!=null)&&k.startsWith("r."))){let R=this.g.rig;k=k.substring(2);
 if((k==="in")){if((v>0)){R.$enter();
