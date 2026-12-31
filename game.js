@@ -4845,7 +4845,7 @@ if((this.held>0.22)){this.back=1;
 this.held=0;
 }if((this.back>0)){want=(-0.85);
 }this.thr=(this.on?want:0);
-let heavy=(this.beltGone||!this.on)?0.45:1;let home=(st==0)||((st*this.steer)<0);this.steer+=Math.max((((-dt)*((home?5.5:2.9)))*heavy),Math.min(((dt*((home?5.5:2.9)))*heavy),(st-this.steer)));
+let heavy=(this.beltGone||!this.on)?0.45:1;let home=((st*this.steer)<=0)||(Math.abs(st)<Math.abs(this.steer));this.steer+=Math.max((((-dt)*((home?5.5:2.9)))*heavy),Math.min(((dt*((home?5.5:2.9)))*heavy),(st-this.steer)));
 let mu=(((s==2)?(wet?0.56:0.86):((s==1)?(wet?0.36:0.56):(wet?0.34:0.47))))*((1-(0.13*nf)));let G=9.8;let top=(((((s==2)?16.5:((s==1)?12.5:9)))*(((nf>0)?Math.max(0.34,(0.66-(0.12*nf))):1)))*(((this.temp>1)?0.72:1)))*(((this.gas<0.025)?0.8:1));let cruise=top*((0.2+(0.8*m)));let push=0;if((this.thr>0)){push=((this.v<(-0.4))?6:((4.1*((0.42+(0.58*m))))*Math.max(0,(1-(this.v/cruise)))));
 }else {if((this.thr<0)){push=((this.v>0.4)?(-6):(((-2.6)*Math.max(0,(1+(this.v/4.2))))*(-this.thr)));
 }}let drag=(((0.1+((((s==2)?0.012:((s==1)?0.05:0.1)))*this.$speed()))+((0.0016*this.v)*this.v))+((0.55*nf)*Math.min(1,this.$speed())));if((this.v>top)){drag+=(((this.v-top))*1.4);
@@ -5213,7 +5213,7 @@ let C_Rig$TR=220;
 let C_Rig$KN=14;
 class C_Dash{
 constructor(e){
-this.E=null;this.P=null;this.bx=null;this.id=null;this.nb=0;this.brakeId=0;this.hornId=0;this.gasId=0;this.turnId=0;
+this.E=null;this.P=null;this.bx=null;this.id=null;this.nb=0;this.brakeId=0;this.hornId=0;this.gasId=0;this.turnId=0;this.tcx=0;this.tcy=0;this.tkx=0;
 this.P=new Float32Array(8);
 this.bx=new Float32Array(36);
 this.id=new Int32Array(12);
@@ -5291,10 +5291,12 @@ this.E.$shape(x,y,wd,(6*p),(2*p),0,0,0,0,0.6);
 this.E.$shape((x+p),(y+p),Math.max((2*p),(((wd-(2*p)))*Math.max(0,Math.min(1,v)))),(4*p),(1.4*p),0,r,g,b,0.95);
 }
 $drive(R){this.nb=0;
-let p=this.E.px;let W=this.E.W;let H=this.E.H;let G=this.E.g;let go=R.on;for(let k=-1;k<2;(k=(k+2|0))){let x=(((k<0)?72:182))*p;let y=H-(88*p);let q=(R.turn*k)>0;this.E.$ring(x,y,(50*p),0,(q?0.55:0.03),(q?0.36:0.035),(q?0.14:0.04),0.6);
-this.E.$ring(x,y,(50*p),(2.2*p),0.95,0.88,0.72,(q?1:0.55));
-for(let i=0;i<11;i++){let h=((1+(i*1.75)))*p;let w=3.7*p;this.E.$shape(((k<0)?((x-(17*p))+((i*2.6)*p)):(((x+(17*p))-((i*2.6)*p))-w)),(y-h),w,(h*2),0,0,1,0.95,0.86,(q?1:0.85));
-}}{let x=W-(112*p);let y=H-(196*p);let w=84*p;let h=172*p;let k=R.pedal;this.E.$shape(x,y,w,h,(12*p),0,0.03,0.035,0.04,0.62);
+let p=this.E.px;let W=this.E.W;let H=this.E.H;let G=this.E.g;let go=R.on;{let x=(this.turnId<0)?(124*p):this.tcx;let y=(this.turnId<0)?(H-(98*p)):this.tcy;let k=R.turn;let q=Math.abs(k);let o=this.turnId>=0;this.E.$ring(x,y,(74*p),0,0.03,0.035,0.04,(o?0.6:0.5));
+this.E.$ring(x,y,(74*p),(2.2*p),0.95,0.88,0.72,(o?0.95:0.55));
+for(let d=-1;d<2;(d=(d+2|0))){let l=((d*k)>0)?q:0;for(let i=0;i<7;i++){let h=((1+(i*1.55)))*p;let w=2.6*p;this.E.$shape(((x+((d*((65-(i*2))))*p))-(w/2)),(y-h),w,(h*2),0,0,1,0.95,(0.86-(0.4*l)),(0.45+(0.55*l)));
+}}let kx=x+this.tkx;this.E.$ring(kx,y,(27*p),0,(0.3+(0.55*q)),(0.29+(0.26*q)),(0.27-(0.05*q)),0.95);
+this.E.$ring(kx,y,(27*p),(1.8*p),1,0.95,0.86,(o?1:0.7));
+}{let x=W-(112*p);let y=H-(196*p);let w=84*p;let h=172*p;let k=R.pedal;this.E.$shape(x,y,w,h,(12*p),0,0.03,0.035,0.04,0.62);
 for(let i=0;i<7;i++){let a=((y+h)-(Math.imul(((i+1|0)),20)*p))-(1*p);let q=(k>0)&&((((i+0.5))/7)<=k);this.E.$shape((x+(13*p)),a,(w-(26*p)),(11*p),(3*p),0,(q?(0.62+(0.045*i)):0.17),(q?(0.8-(0.085*i)):0.17),(q?(0.3-(0.03*i)):0.18),(q?0.95:0.75));
 }this.E.$shape(x,y,w,h,(12*p),(2.2*p),0.62,0.9,0.6,((k>0)?1:0.55));
 this.$t("GAS",(x+(w/2)),(y+(7*p)),14,1,0.98,0.96,0.88,1);
@@ -5345,13 +5347,13 @@ this.E.$text(C_Rig$SAY[R.job],(X+(w_/2)),(Y-(19*p)),11.5,1,0.95,0.92,0.85,0.95);
 }
 $touch(act,finger,x,y,R){if((act==1)){if((finger==this.gasId)){this.$push(R,y);
 return true;
-}if((finger==this.turnId)){R.turn=((x<(127*this.E.px))?(-1):1);
+}if((finger==this.turnId)){this.$wheel(R,x);
 return true;
 }return (finger==this.brakeId)||(finger==this.hornId);
 }if((act==2)){if((finger==this.gasId)){this.gasId=(-1);
 R.pedal=0;
 }if((finger==this.turnId)){this.turnId=(-1);
-R.turn=0;
+R.turn=(this.tkx=0);
 }if((finger==this.brakeId)){this.brakeId=(-1);
 R.brake=false;
 }if((finger==this.hornId)){this.hornId=(-1);
@@ -5361,7 +5363,11 @@ R.horn=false;
 }let b=-1;let m=1.0E9;for(let i=0;i<this.nb;i++){let d=hyp((x-this.bx[Math.imul(i,3)]),(y-this.bx[(Math.imul(i,3)+1|0)]));if(((d<this.bx[(Math.imul(i,3)+2|0)])&&(d<m))){m=d;
 b=this.id[i];
 }}if(((b<0)&&R.in)){let p=this.E.px;if(((x<(this.E.W*0.4))&&(y>(this.E.H*0.42)))){this.turnId=finger;
-R.turn=((x<(127*p))?(-1):1);
+this.tcx=(124*p);
+this.tcy=(this.E.H-(98*p));
+if((hyp((x-this.tcx),(y-this.tcy))>(82*p))){this.tcx=Math.max((80*p),x);
+this.tcy=Math.min((this.E.H-(80*p)),y);
+}this.$wheel(R,x);
 this.E.host.$buzz(8);
 return true;
 }if(((x>(this.E.W-(122*p)))&&(y>(this.E.H-(214*p))))){this.gasId=finger;
@@ -5383,11 +5389,17 @@ this.$drop(R);
 }else {if((b==13)){R.$begin(9);
 }}}}}}}}return true;
 }
+$wheel(R,x){let p=this.E.px;let m=50*p;let d=x-this.tcx;if((Math.abs(d)>m)){this.tcx+=(d-(Math.sign(d)*m));
+this.tcx=Math.max((80*p),Math.min((this.E.W*0.4),this.tcx));
+d=Math.max((-m),Math.min(m,(x-this.tcx)));
+}this.tkx=d;
+let v=Math.max(0,((((Math.abs(d)/m)-0.1))/0.9));R.turn=(Math.sign(d)*Math.pow(v,1.35));
+}
 $push(R,y){let p=this.E.px;R.pedal=Math.max(0.12,Math.min(1,((((this.E.H-(34*p))-y))/((138*p)))));
 }
 $drop(R){this.brakeId=(this.hornId=(this.gasId=(this.turnId=(-1))));
 if((R!=null)){R.brake=(R.horn=false);
-R.turn=(R.pedal=0);
+R.turn=(R.pedal=(this.tkx=0));
 }}
 }
 let C_Dash$LEFT=0;
@@ -5397,6 +5409,9 @@ let C_Dash$STAR=3;
 let C_Dash$BASH=4;
 let C_Dash$FLAT=5;
 let C_Dash$NB=12;
+let C_Dash$SX=124;
+let C_Dash$SY=98;
+let C_Dash$SR=74;
 let C_Dash$BRAKE=1;
 let C_Dash$HORN=2;
 let C_Dash$OUT=3;
@@ -7152,7 +7167,7 @@ let w=this.E.$wide("TEST VERSION",(12*this.p));this.E.fnt=0;
 let r=this.W-(30*this.p);let by=this.H-(34*this.p);this.E.$shape(((r-w)-(20*this.p)),by,(w+(20*this.p)),(21*this.p),(2*this.p),0,0.02,0.02,0.025,(0.62*this.al));
 this.E.$shape(((r-w)-(20*this.p)),by,(3*this.p),(21*this.p),0,0,C_Menu$EMBER[0],C_Menu$EMBER[1],C_Menu$EMBER[2],this.al);
 this.$h("TEST VERSION",(r-(8*this.p)),(by+(2.4*this.p)),12,2,C_Menu$BONE,1);
-this.$b("0.54",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
+this.$b("0.55",r,(by-(15*this.p)),9.5,2,C_Menu$BONE,0.55);
 this.$hit(12,(r-(90*this.p)),(by-(22*this.p)),(96*this.p),(48*this.p));
 }
 $head(a,c){this.$h(a,(48*this.p),(22*this.p),27,0,C_Menu$BONE,1);
@@ -7245,7 +7260,7 @@ this.$point("SHUT, BOARD UP, PUSH","Shut a door, nail boards over it, or shove f
 if(alone){this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 this.$slab(15,"PAGE 2",(x+(118*this.p)),(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
 }}
-$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.54");
+$about(){this.$head("ABOUT THE GAME","TEST VERSION 0.55");
 let x=48*this.p;let w=this.W-(96*this.p);let y=this.$para("Dead County is an open-world zombie survival game set in one big, broken Southern county. You decide where to go, what to risk and when to run.",x,(94*this.p),(w*0.92),13.4,0.95);y=this.$para("The full game is planned around a big map, looting, crafting, driving, building a base and staying alive through hunger, weather and the dark. Survive the Night is the free demo: one house, what you can find in it, and everything that wants in.",x,(y+(9*this.p)),(w*0.92),13.4,0.95);
 this.$para("Nothing in this version costs money, and it's still being worked on.",x,(y+(9*this.p)),(w*0.92),12,0.8);
 this.$slab(6,"BACK",x,(this.H-(52*this.p)),(100*this.p),(34*this.p),14,false);
@@ -7256,7 +7271,7 @@ this.$item(9,"RESUME",x,(104*this.p),21);
 this.$item(4,"SETTINGS",x,(146*this.p),21);
 this.$item(2,"HOW TO PLAY",x,(188*this.p),21);
 this.$item(10,"MAIN MENU",x,(230*this.p),21);
-this.$b("TEST VERSION 0.54",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
+this.$b("TEST VERSION 0.55",x,(this.H-(34*this.p)),10,0,C_Menu$BONE,0.5);
 this.$hit(12,(x-(10*this.p)),(this.H-(46*this.p)),(170*this.p),(40*this.p));
 }
 $bar(id,s,lo,hi,v,x,y,w){this.$h(s,x,y,14,0,C_Menu$BONE,1);
@@ -7295,7 +7310,7 @@ let C_Menu$ROAM=11;
 let C_Menu$CRAFT=12;
 let C_Menu$BASE=13;
 let C_Menu$PARTS=14;
-let C_Menu$VER="0.54";
+let C_Menu$VER="0.55";
 let C_Menu$DEMO=false;
 let C_Menu$TAG="TEST VERSION";
 let C_Menu$NB=56;
