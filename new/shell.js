@@ -94,9 +94,9 @@ async function open(){fit();
   en=new C_Engine(host);const proto=C_Engine.prototype,eat=proto.$load;let sent=false;
   // everything else comes in one at a time once you're playing, and is kept for when it's needed
   const rest=async o=>{const h=new Set(o);await new Promise(r=>setTimeout(r,4000));const a=en.art,use=new Uint32Array(a.words);for(let i=0;i<a.bits.length;i++)use[i%a.words]|=a.bits[i];for(let i=0;i<MAN.pages;i++)if((use[i>>5]>>>(i&31)&1)&&!h.has(i)&&!busy.has(i)&&db)try{await pull("a"+i+".bin");}catch(e){return;}};
-  const want=e=>e.step===0?["new.bin","gear.bin","gear2.bin","gear3.bin","gear4.bin","gear5.bin","gear6.bin","gear7.bin","gear9.bin","new_s.bin","newg.bin","newl.bin","swatn.bin"].find(n=>!got.has(n)):e.step<3?null:e.step<3+e.art.order.length?"p"+e.art.order[e.step-3]+".astc":null;
+  const want=e=>e.step===0?["new.bin","gear.bin","gear2.bin","gear3.bin","gear4.bin","gear5.bin","gear6.bin","gear7.bin","gear9.bin","new_s.bin","newc.bin","newl.bin","swatn.bin"].find(n=>!got.has(n)):e.step<3?null:e.step<3+e.art.order.length?"p"+e.art.order[e.step-3]+".astc":null;
   proto.ripe=function(){const n=want(this);return!n||got.has(n);};proto.$load=function(){if(this.ripe()){eat.call(this);if(this.step===3&&!sent){sent=true;let t=0;for(const n in MAN.sz)if(n[0]!=="~"&&n[0]!=="a"&&!n.endsWith(".mp3"))t+=MAN.sz[n];for(const i of this.art.order)t+=MAN.sz["a"+i+".bin"];total=t;lane(Array.from(this.art.order,page));}if(this.loaded){got.delete("ground.bin");tidy();rest(this.art.order);}}if(!this.loaded)this.part=Math.min(.99,have/total);};
-  const list=["new.bin","gear.bin","gear2.bin","gear3.bin","gear4.bin","gear5.bin","gear6.bin","gear7.bin","gear9.bin","new_s.bin","newg.bin","newl.bin","swatn.bin"].map(plain);lane(list);
+  const list=["new.bin","gear.bin","gear2.bin","gear3.bin","gear4.bin","gear5.bin","gear6.bin","gear7.bin","gear9.bin","new_s.bin","newc.bin","newl.bin","swatn.bin"].map(plain);lane(list);
   if(TEST){window.DC={get en(){return en;},pump,fit,get have(){return have/total;},get dead(){return dead;}};}
   $("bar").style.display="none";$("note").style.display="none";$("go").style.display="block";
   await new Promise(r=>$("go").addEventListener("click",r,{once:true}));wake();awake();document.addEventListener("visibilitychange",awake);

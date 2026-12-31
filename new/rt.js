@@ -7,13 +7,14 @@ class J_StringBuilder{constructor(){this.s="";}append(v){this.s+=v;return this;}
 class J_HashMap{constructor(){this.m=new Map();}get(k){const v=this.m.get(k);return v===undefined?null:v;}put(k,v){this.m.set(k,v);}}
 class ByteBuffer{
   constructor(u){this.u=u;this.v=new DataView(u.buffer,u.byteOffset,u.byteLength);this.p=0;this.l=u.length;}
+  static wrap(a){return new ByteBuffer(new Uint8Array(a.buffer,a.byteOffset,a.length));}array(){return new Int8Array(this.u.buffer,this.u.byteOffset,this.u.length);}putInt(i,v){this.v.setInt32(i,v,true);return this;}
   static allocateDirect(n){return new ByteBuffer(new Uint8Array(n));}
   order(){return this;}position(n){if(n===undefined)return this.p;this.p=n;return this;}limit(n){if(n===undefined)return this.l;this.l=n;return this;}
   remaining(){return this.l-this.p;}duplicate(){const b=new ByteBuffer(this.u);b.p=this.p;b.l=this.l;return b;}slice(){return new ByteBuffer(this.u.subarray(this.p,this.l));}
   get(i){if(typeof i==="object"){i.set(this.u.subarray(this.p,this.p+i.length));this.p+=i.length;return this;}return this.v.getInt8(i===undefined?this.p++:i);}getInt(i){if(i!==undefined)return this.v.getInt32(i,true);const r=this.v.getInt32(this.p,true);this.p+=4;return r;}
   getFloat(i){if(i!==undefined)return this.v.getFloat32(i,true);const r=this.v.getFloat32(this.p,true);this.p+=4;return r;}getShort(){const r=this.v.getInt16(this.p,true);this.p+=2;return r;}
   asFloatBuffer(){return new FloatBuffer(new Float32Array(this.u.buffer,this.u.byteOffset,this.u.length>>2));}
-  bytes(){return this.u.subarray(this.p,this.l);}clear(){this.p=0;this.l=this.u.length;return this;}flip(){this.l=this.p;this.p=0;return this;}put(a,o,n){this.u.set(a.subarray(o,o+n),this.p);this.p+=n;return this;}
+  bytes(){return this.u.subarray(this.p,this.l);}clear(){this.p=0;this.l=this.u.length;return this;}flip(){this.l=this.p;this.p=0;return this;}put(a,o,n){if(typeof a==="number"){this.u[a]=o;return this;}this.u.set(a.subarray(o,o+n),this.p);this.p+=n;return this;}
 }
 const ByteOrder={nativeOrder:()=>0};
 class FloatBuffer{constructor(a){this.a=a;this.p=0;this.l=a.length;}clear(){this.p=0;this.l=this.a.length;return this;}flip(){this.l=this.p;this.p=0;return this;}put(a,o,n){if(typeof a==="number"){if(o===undefined)this.a[this.p++]=a;else this.a[a]=o;return this;}if(o===undefined){o=0;n=a.length;}this.a.set(o===0&&n===a.length?a:a.subarray(o,o+n),this.p);this.p+=n;return this;}position(n){this.p=n;return this;}}
@@ -24,10 +25,20 @@ function rnd(g){if(g.seed>=0){const s=g.seed;g._l=s%4294967296|0;g._h=s/42949672
 // ---- finding the way: a slice of it every picture, so nothing ever stutters
 const C_Paths$DX=new Int32Array([1,1,0,-1,-1,-1,0,1]),C_Paths$DY=new Int32Array([0,1,1,1,0,-1,-1,-1]);
 class C_Paths{
-  constructor(w){this.w=w;const n=w.fw*w.fh;this.dir=new Int8Array(n).fill(-1);this.spare=new Int8Array(n);this.q=new Int32Array(n*2);this.dist=new Int32Array(n);this.want=-1;this.done=-1;this.busy=false;this.rest=0;}
+  constructor(w){this.w=w;const n=w.stream?C_Land$TF*C_Land$TF:w.fw*w.fh;this.dir=new Int8Array(n).fill(-1);this.spare=new Int8Array(n);this.q=new Int32Array(n*2);this.dist=new Int32Array(n);this.want=-1;this.done=-1;this.busy=false;this.rest=0;}
   $start(){}$end(){}$again(){this.redo=true;}
-  $target(x,y){const w=this.w;this.want=C_World.$cl((y-w.y0)/C_World$FC|0,w.fh)*w.fw+C_World.$cl((x-w.x0)/C_World$FC|0,w.fw);}
-  step(ms){const w=this.w,W=w.fw,H=w.fh,q=this.q,dist=this.dist,o=this.spare,wall=w.wall,MX=2147483647,Q=q.length;
+  $target(x,y){const w=this.w;this.want=w.$fq(C_World.$cl((x-w.x0)/C_World$FC|0,w.fw),C_World.$cl((y-w.y0)/C_World$FC|0,w.fh));}
+  // the same on a map that's only partly in memory: the window is wrapped round, so places are counted from its corner
+  around(ms){const w=this.w,W=C_Land$TF,q=this.q,dist=this.dist,o=this.spare,wall=w.wall,ins=w.ins,link=w.link,Q=q.length;
+    if(!this.busy){if(this.want<0||this.want===this.done&&!this.redo||--this.rest>0)return;this.redo=false;this.busy=true;o.fill(-1);dist.fill(2147483647);this.a=0;this.b=1;const c=this.c=this.want;q[0]=c;dist[c]=0;o[c]=8;const L=w.land,F=C_Land$F;this.rx=L.ox*F%W;this.ry=L.oy*F%W;this.ex=Math.min(W,w.fw-L.ox*F);this.ey=Math.min(W,w.fh-L.oy*F);}
+    let a=this.a,b=this.b;const c=this.c,rx=this.rx,ry=this.ry,ex=this.ex,ey=this.ey,end=performance.now()+ms;
+    for(let n=0;a!==b;){if((++n&511)===0&&performance.now()>end){this.a=a;this.b=b;return;}
+      const k=q[a++];if(a===Q)a=0;const kx=k%W,ky=k/W|0,d=dist[k];if(d>900)continue;let x=kx-rx,y=ky-ry;if(x<0)x+=W;if(y<0)y+=W;
+      for(let i=0;i<8;i++){const X=x+C_Paths$DX[i],Y=y+C_Paths$DY[i];if(X<0||Y<0||X>=ex||Y>=ey)continue;let mx=kx+C_Paths$DX[i],my=ky+C_Paths$DY[i];if(mx<0)mx+=W;else if(mx>=W)mx-=W;if(my<0)my+=W;else if(my>=W)my-=W;const m=my*W+mx;if(wall[m])continue;
+        if(k===c&&wall[c]){if(dist[m]>5){dist[m]=5;o[m]=i+4&7;q[b++]=m;if(b===Q)b=0;}continue;}
+        const dg=i&1;if(ins[k]||ins[m]){if(!((ins[k]?link[k]>>i:link[m]>>(i+4&7))&1))continue;}else if(dg&&(wall[ky*W+mx]||wall[my*W+kx]))continue;const e=d+(dg?7:5);if(e<dist[m]){dist[m]=e;o[m]=i+4&7;q[b++]=m;if(b===Q)b=0;if(b===a)b=(b-1+Q)%Q;}}}
+    this.spare=this.dir;this.dir=o;this.done=c;this.busy=false;this.rest=4;}
+  step(ms){if(this.w.stream)return this.around(ms);const w=this.w,W=w.fw,H=w.fh,q=this.q,dist=this.dist,o=this.spare,wall=w.wall,MX=2147483647,Q=q.length;
     if(!this.busy){if(this.want<0||this.want===this.done&&!this.redo||--this.rest>0)return;this.redo=false;this.busy=true;o.fill(-1);dist.fill(MX);this.a=0;this.b=1;this.c=this.want;q[0]=this.c;dist[this.c]=0;o[this.c]=8;if(wall[this.c])for(let i=0;i<8;i++){const m=this.c+C_Paths$DY[i]*W+C_Paths$DX[i];if(m>=0&&m<W*H&&!wall[m]){dist[m]=5;o[m]=i+4&7;q[this.b++]=m;}}}
     let a=this.a,b=this.b;const end=performance.now()+ms;
     for(let cnt=0;a!==b;){if((++cnt&511)===0&&performance.now()>end){this.a=a;this.b=b;return;}
@@ -48,6 +59,6 @@ function glStart(c){gl=c;const tex=[null],fb=[null],vao=[null],buf=[null],sh=[nu
     glDisable:c=>gl.disable(c),glEnable:c=>gl.enable(c),glDrawArrays:(m,f,n)=>gl.drawArrays(m,f,n),glReadPixels:(x,y,w,h,f,t,b)=>gl.readPixels(x,y,w,h,f,t,b.u),glDrawArraysInstanced:(m,f,n,k)=>{if(k>0)gl.drawArraysInstanced(m,f,n,k);},glDrawBuffers:(n,a,o)=>gl.drawBuffers(Array.from(a.subarray(o,o+n))),glEnableVertexAttribArray:i=>gl.enableVertexAttribArray(i),
     glFramebufferTexture2D:(t,a,x,i,l)=>gl.framebufferTexture2D(t,a,x,tex[i],l),glFramebufferTextureLayer:(t,a,x,l,z)=>gl.framebufferTextureLayer(t,a,tex[x],l,z),glGetError:()=>gl.getError(),glGetProgramInfoLog:p=>gl.getProgramInfoLog(pr[p]),glGetShaderInfoLog:s=>gl.getShaderInfoLog(sh[s]),glGetProgramiv:(p,k,a,o)=>{a[o]=gl.getProgramParameter(pr[p],k)?1:0;},glGetShaderiv:(s,k,a,o)=>{a[o]=gl.getShaderParameter(sh[s],k)?1:0;},
     glGetString:n=>n===0x1F03?ext:"WebGL2",glGetUniformLocation:(p,n)=>{const l=gl.getUniformLocation(pr[p],n);return l?put(un,l):-1;},glInvalidateFramebuffer:(t,n,a,o)=>{const k=n-1;(sub[k]||(sub[k]=new Array(n)));for(let i=0;i<n;i++)sub[k][i]=a[o+i];gl.invalidateFramebuffer(t,sub[k]);},glLinkProgram:p=>gl.linkProgram(pr[p]),glPixelStorei:(a,b)=>gl.pixelStorei(a,b),glShaderSource:(s,t)=>gl.shaderSource(sh[s],t),
-    glTexImage2D:(t,l,i,w,h,b,f,y,d)=>gl.texImage2D(t,l,i,w,h,b,f,y,d?y===0x1406?d.a:d.bytes():null),glTexParameteri:(t,k,v)=>gl.texParameteri(t,k,v),glTexStorage2D:(t,l,f,w,h)=>gl.texStorage2D(t,l,f,w,h),glTexStorage3D:(t,l,f,w,h,d)=>gl.texStorage3D(t,l,f,w,h,d),glTexSubImage3D:(t,l,x,y,z,w,h,d,f,k,b)=>gl.texSubImage3D(t,l,x,y,z,w,h,d,f,k,b.bytes()),glTexSubImage2D:(t,l,x,y,w,h,f,k,b)=>gl.texSubImage2D(t,l,x,y,w,h,f,k,b.a),
+    glTexImage2D:(t,l,i,w,h,b,f,y,d)=>gl.texImage2D(t,l,i,w,h,b,f,y,d?y===0x1406?d.a:d.bytes():null),glTexParameteri:(t,k,v)=>gl.texParameteri(t,k,v),glTexStorage2D:(t,l,f,w,h)=>gl.texStorage2D(t,l,f,w,h),glTexStorage3D:(t,l,f,w,h,d)=>gl.texStorage3D(t,l,f,w,h,d),glTexSubImage3D:(t,l,x,y,z,w,h,d,f,k,b)=>gl.texSubImage3D(t,l,x,y,z,w,h,d,f,k,b.bytes()),glTexSubImage2D:(t,l,x,y,w,h,f,k,b)=>gl.texSubImage2D(t,l,x,y,w,h,f,k,b.a||b.bytes()),
     glUniform1f:(u,a)=>{if(u>0)gl.uniform1f(un[u],a);},glUniform1i:(u,a)=>{if(u>0)gl.uniform1i(un[u],a);},glUniform2f:(u,a,b)=>{if(u>0)gl.uniform2f(un[u],a,b);},glUniform3f:(u,a,b,c)=>{if(u>0)gl.uniform3f(un[u],a,b,c);},glUniform4f:(u,a,b,c,d)=>{if(u>0)gl.uniform4f(un[u],a,b,c,d);},
     glUseProgram:p=>gl.useProgram(pr[p]),glVertexAttribDivisor:(i,d)=>gl.vertexAttribDivisor(i,d),glVertexAttribPointer:(i,n,t,z,s,o)=>gl.vertexAttribPointer(i,n,t,z,s,o),glViewport:(x,y,w,h)=>gl.viewport(x,y,w,h),glBeginQuery(){},glEndQuery(){},glGenQueries(){},glGetQueryObjectuiv(){}});}
