@@ -27,3 +27,8 @@ Movement: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created w
 Tan rifle, front grip and black pistol: from "Arsenal" by Sint 3D (github.com/inhabitants/sint-3d), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changed: cut down, repainted and split into parts for this game.
 Rifle, pistol and zombie movement: Adobe Mixamo.
 Some zombie walks: The 100STYLE Dataset by Ian Mason (ianxmason.com/100style), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changed: refitted to other bodies, cut into loops and blended. More movement from Microsoft Rocketbox (MIT).
+Zombie voices, gore and blade sounds: Zombie Massacre Sound Effects Starter Pack by DCAudio / TerrorByte Games (royalty free)
+
+Guns: models by rilaq.com, rilaq license 1.0 (https://rilaq.com/license)
+
+His truck: built on "1986 Chevrolet M1009" by bunny (sketchfab.com/bunnyuwuj), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changed: made into a pickup with a new front, bed, inside, engine and paint, and cut down for phones.
